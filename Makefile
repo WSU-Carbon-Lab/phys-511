@@ -1,4 +1,4 @@
-.PHONY: install docs docs-serve clean
+.PHONY: install docs docs-serve check outputs clean
 
 # Install all dependencies
 install:
@@ -11,6 +11,14 @@ docs:
 # Serve the documentation locally with live reload
 docs-serve:
 	uv run mkdocs serve
+
+# Run the Python lessons and compare the output with the pages
+check:
+	uv run scripts/check_code_blocks.py
+
+# Run the lessons and store their text, tables and figures on the pages
+outputs:
+	uv run scripts/check_code_blocks.py --write
 
 # Remove the built site directory
 clean:

@@ -57,3 +57,50 @@
   border-bottom-color: var(--primary);
   color: var(--primary);
 }
+
+/* ============================================================
+   Stored outputs (written by `make outputs`)
+   ============================================================ */
+
+/* figures have a white background, so frame them in dark mode too */
+article img[src*="images/output/"] {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  display: block;
+  height: auto;
+  margin: 1rem 0;
+  max-width: min(100%, 34rem);
+  padding: 0.75rem;
+}
+
+/* a table whose first heading is empty is a DataFrame */
+article .table-wrapper:has(th:first-child:empty) {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  margin: 1rem 0;
+  max-width: 100%;
+  width: fit-content;
+}
+
+article table:has(th:first-child:empty) {
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+  width: auto;
+}
+
+article table:has(th:first-child:empty) :is(th, td) {
+  padding: 0.4rem 1rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+article table:has(th:first-child:empty) tbody tr:nth-child(odd) {
+  background: var(--muted);
+}
+
+article table:has(th:first-child:empty) td:first-child {
+  color: var(--muted-foreground);
+  font-weight: 600;
+}

@@ -7,15 +7,19 @@ license = "MIT"
 requires-python = ">=3.13"
 dependencies = [
     "mkdocs>=1.6.0",
-    "mkdocs-rsoxs>=0.1.2",
+    "mkdocs-wsu>=0.1.0",
     "mkdocstrings-python>=2.0.1",
     "pygments>=2.20.0",
     "pymdown-extensions>=10.21.3",
 ]
 
 [project.urls]
-Homepage = "https://github.com/ALS-RSOXS/tutorial-intro-saxsmodeling"
-Documentation = "https://als-rsoxs.github.io/tutorial-intro-saxsmodeling"
-Repository = "https://github.com/ALS-RSOXS/tutorial-intro-saxsmodeling"
-Issues = "https://github.com/ALS-RSOXS/tutorial-intro-saxsmodeling/issues"
-Changelog = "https://github.com/ALS-RSOXS/tutorial-intro-saxsmodeling/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/WSU-Carbon-Lab/phys-511"
+Documentation = "https://wsu-carbon-lab.github.io/phys-511"
+Repository = "https://github.com/WSU-Carbon-Lab/phys-511"
+Issues = "https://github.com/WSU-Carbon-Lab/phys-511/issues"
+
+# mkdocs-wsu is not on PyPI yet. Get its latest version with:
+# uv sync --upgrade-package mkdocs-wsu
+[tool.uv.sources]
+mkdocs-wsu = { git = "https://github.com/WSU-Carbon-Lab/mkdocs-wsu" }

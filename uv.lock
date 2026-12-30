@@ -212,17 +212,15 @@ wheels = [
 ]
 
 [[package]]
-name = "mkdocs-rsoxs"
-version = "0.1.3"
-source = { registry = "https://pypi.org/simple" }
+name = "mkdocs-wsu"
+version = "0.1.0"
+source = { git = "https://github.com/WSU-Carbon-Lab/mkdocs-wsu#3e82d7f899ccf198cc76cb700248abc997328d2e" }
 dependencies = [
     { name = "bottle" },
     { name = "gitpython" },
     { name = "mkdocs" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/af/16/210f88856be1fca5c81519326e1b1fd71d73d895203f8617a8592cef1600/mkdocs_rsoxs-0.1.3.tar.gz", hash = "sha256:8234d2b07b35b90b2c8056086ed74b37d1975900e3ecf4a302cf11aabd889921", size = 1498621, upload-time = "2026-05-02T20:56:55.525Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/f0/18/d9870c65ec70101841c5edf39bb78f4e216950f415af528552213569b985/mkdocs_rsoxs-0.1.3-py3-none-any.whl", hash = "sha256:fc82d763daa85c8fa03d0f4a8250afa0582648c54efe2bd9c6ada775f90863b9", size = 1575476, upload-time = "2026-05-02T20:56:53.858Z" },
+    { name = "pygments" },
+    { name = "pymdown-extensions" },
 ]
 
 [[package]]
@@ -389,7 +387,7 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "mkdocs" },
-    { name = "mkdocs-rsoxs" },
+    { name = "mkdocs-wsu" },
     { name = "mkdocstrings-python" },
     { name = "pygments" },
     { name = "pymdown-extensions" },
@@ -398,7 +396,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "mkdocs", specifier = ">=1.6.0" },
-    { name = "mkdocs-rsoxs", specifier = ">=0.1.2" },
+    { name = "mkdocs-wsu", git = "https://github.com/WSU-Carbon-Lab/mkdocs-wsu" },
     { name = "mkdocstrings-python", specifier = ">=2.0.1" },
     { name = "pygments", specifier = ">=2.20.0" },
     { name = "pymdown-extensions", specifier = ">=10.21.3" },
