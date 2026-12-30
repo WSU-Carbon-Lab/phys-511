@@ -28,10 +28,38 @@ VS Code does not know about Python until you add it.
 The **interpreter** is the Python program that runs your code. Your computer may have more
 than one, so tell VS Code to use the one in your project.
 
-1. Open the **Command Palette**, a search box for everything VS Code can do, with
-   `Ctrl+Shift+P` (Windows, Linux) or `Cmd+Shift+P` (macOS).
-2. Type `Python: Select Interpreter` and press **Enter**.
-3. Choose the one that has `.venv` in its name or path.
+You do this in the **Command Palette**, a search box for everything VS Code can do. Open it
+with `Ctrl+Shift+P` (Windows, Linux) or `Cmd+Shift+P` (macOS). Then:
+
+<div class="photo-steps" markdown>
+
+1. Type `Python: Select Interpreter`, and click it when it appears in the list.
+
+    ![The Command Palette with Python: Select Interpreter outlined in red](../images/onboarding/vscode-interpreter-1-command.png)
+
+2. Click the one with `.venv` in its name.
+
+    ![The list of interpreters with the .venv entry outlined in red](../images/onboarding/vscode-interpreter-2-choose-venv.png)
+
+</div>
+
+Your list will look a little different, because it shows every Python on your computer.
+
+??? info "Another way to do the same thing"
+    When a `.py` file is open, the name of your environment is a button at the bottom right
+    of the window. Here it is called `phys-511`, after your project.
+
+    <div class="photo-steps" markdown>
+
+    1. Click the button.
+
+        ![The bottom right of the window with the phys-511 button outlined in red](../images/onboarding/vscode-environment-1-button.png)
+
+    2. Click the one with `uv` and `.venv` next to its name.
+
+        ![The list of environments with the phys-511 entry outlined in red](../images/onboarding/vscode-environment-2-choose-phys-511.png)
+
+    </div>
 
 !!! warning "If `.venv` is not in the list"
     Check that you opened the `phys-511` folder itself. If you did, open a terminal in VS
@@ -50,9 +78,25 @@ appear right below them. Others hold text.
 The **kernel** is the running copy of Python behind your notebook. It runs each cell and
 remembers the results.
 
+<div class="photo-steps" markdown>
+
 1. Click **Select Kernel** at the top right of the notebook.
-2. Choose **Python Environments**.
-3. Choose the one with `.venv` in its name, the same one as before.
+
+    ![The top right of the notebook with Select Kernel outlined in red](../images/onboarding/vscode-kernel-1-select-kernel.png)
+
+2. Click **Python Environments...**
+
+    ![The Select Kernel list with Python Environments outlined in red](../images/onboarding/vscode-kernel-2-python-environments.png)
+
+3. Click the one with `.venv` in its name, the same one as before.
+
+    ![The list of Python environments with the .venv entry outlined in red](../images/onboarding/vscode-kernel-3-choose-venv.png)
+
+4. Check the top right again. The button now says `.venv`.
+
+    ![The top right of the notebook, where the button now says .venv](../images/onboarding/vscode-kernel-4-selected.png)
+
+</div>
 
 ??? info "Why are there several kernels to choose from?"
     Every project has its own Python and its own packages, so each one can be a kernel. You
@@ -62,7 +106,21 @@ remembers the results.
 
 ## 6. Run your first cell
 
-Click in the empty cell and type:
+A new notebook has no cells, so add one:
+
+<div class="photo-steps" markdown>
+
+1. Click **+ Code** at the top left of the notebook.
+
+    ![The top left of the notebook with the + Code button outlined in red](../images/onboarding/vscode-cell-1-add-code.png)
+
+2. An empty cell appears below the buttons.
+
+    ![The same notebook, now with one empty cell](../images/onboarding/vscode-cell-2-new-cell.png)
+
+</div>
+
+Click in the cell and type:
 
 ```python
 print("Hello, Phys 511!")

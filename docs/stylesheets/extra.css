@@ -104,3 +104,112 @@ article table:has(th:first-child:empty) td:first-child {
   color: var(--muted-foreground);
   font-weight: 600;
 }
+
+/* ============================================================
+   Photo steps: a numbered list inside <div class="photo-steps" markdown>,
+   where each step is one line of text and one screenshot. Add the class
+   one-column for screenshots that are too wide to sit side by side.
+   ============================================================ */
+
+article .photo-steps > ol {
+  --gap: 2.75rem;
+  counter-reset: photo-step;
+  display: grid;
+  gap: var(--gap);
+  list-style: none;
+  margin: 1.25rem 0 1.5rem;
+  padding: 0;
+}
+
+article .photo-steps > ol > li {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  counter-increment: photo-step;
+  margin: 0;
+  min-width: 0;
+  padding: 1rem;
+  position: relative;
+}
+
+article .photo-steps > ol > li > p {
+  margin: 0;
+}
+
+article .photo-steps > ol > li > p:first-child {
+  margin-bottom: 0.75rem;
+  min-height: 1.75rem;
+  padding-left: 2.4rem;
+}
+
+/* the number */
+article .photo-steps > ol > li::before {
+  background: var(--primary);
+  border-radius: 50%;
+  color: var(--primary-foreground, white);
+  content: counter(photo-step);
+  font-size: 0.875rem;
+  font-weight: 600;
+  height: 1.75rem;
+  left: 1rem;
+  line-height: 1.75rem;
+  position: absolute;
+  text-align: center;
+  top: 1rem;
+  width: 1.75rem;
+}
+
+/* the arrow to the next step */
+article .photo-steps > ol > li:not(:last-child)::after {
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12h18M14 5l7 7-7 7'/%3E%3C/svg%3E");
+  background: var(--primary);
+  content: "";
+  height: 1.75rem;
+  left: calc(50% - 0.875rem);
+  -webkit-mask: var(--arrow) center / contain no-repeat;
+  mask: var(--arrow) center / contain no-repeat;
+  position: absolute;
+  top: calc(100% + (var(--gap) - 1.75rem) / 2);
+  transform: rotate(90deg);
+  width: 1.75rem;
+}
+
+article .photo-steps img {
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  display: block;
+  height: auto;
+  margin: 0;
+  width: 100%;
+}
+
+/* two columns when there is room, with the screenshots of a row lined up */
+@media (min-width: 48rem) {
+  article .photo-steps:not(.one-column) > ol {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  article .photo-steps:not(.one-column) > ol > li {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+
+  article .photo-steps:not(.one-column) > ol > li:nth-child(odd):not(:last-child)::after {
+    left: calc(100% + (var(--gap) - 1.75rem) / 2);
+    top: calc(50% - 0.875rem);
+    transform: none;
+  }
+
+  /* from the end of one row to the start of the next */
+  article .photo-steps:not(.one-column) > ol > li:nth-child(even):not(:last-child)::after {
+    left: calc(var(--gap) / -2 - 0.875rem);
+    transform: rotate(135deg);
+  }
+}
+
+/* Keep short names such as phys-511 on one line. */
+article .photo-steps code {
+  white-space: nowrap;
+}

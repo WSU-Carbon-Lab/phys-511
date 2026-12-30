@@ -79,15 +79,25 @@ ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI...many more characters... your.email@examp
 Go straight to **[github.com/settings/ssh/new](https://github.com/settings/ssh/new)**.
 GitHub may ask for your password. You will see a short form:
 
-| On the form | What to put there |
-|---|---|
-| **Title** | A name for this computer, such as `My laptop` |
-| **Key type** | Leave it as **Authentication Key** |
-| **Key** | Click in the large box and paste, with `Ctrl+V` or `Cmd+V`. It should start with `ssh-ed25519`. |
+<div class="photo-steps" markdown>
 
-Click **Add SSH key**.
+1. In **Title**, type a name for this computer, such as `My laptop`. Leave **Key type** as it is.
 
-<!-- SCREENSHOT NEEDED: github.com/settings/ssh/new, with the Key box filled in and circled -->
+    ![The form with the Title box outlined in red and My laptop typed in it](../images/onboarding/github-key-1-title.png)
+
+2. Click in the **Key** box and paste, with `Ctrl+V` or `Cmd+V`. It should start with `ssh-ed25519`.
+
+    ![The Key box outlined in red, with a public key that starts with ssh-ed25519 pasted in it](../images/onboarding/github-key-2-paste.png)
+
+3. Click **Add SSH key**.
+
+    ![The green Add SSH key button outlined in red](../images/onboarding/github-key-3-add.png)
+
+4. Your key is now in the list, under the name you gave it.
+
+    ![The list of SSH keys with the new key, My laptop, outlined in red](../images/onboarding/github-key-4-in-list.png)
+
+</div>
 
 ??? info "How to find this page from the GitHub menus"
     Click your picture at the top right, then **Settings**, then **SSH and GPG keys** in the

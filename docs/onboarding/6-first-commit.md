@@ -135,22 +135,51 @@ Next, give your work a home on GitHub.
 
 A **repository**, or repo, is a project stored on GitHub.
 
-1. Go to **[github.com/new](https://github.com/new)**.
-2. For **Repository name**, type `phys-511`.
-3. Choose **Private**, so that your homework is not public.
-4. **Leave everything else off.** Do not add a README, a .gitignore or a license.
-5. Click **Create repository**.
+Go to **[github.com/new](https://github.com/new)** and fill in the form. The parts that are not shown
+here can stay as they are.
+
+<div class="photo-steps" markdown>
+
+1. For **Repository name**, type `phys-511`.
+
+    ![The Repository name box outlined in red, with phys-511 typed in it](../images/onboarding/github-repo-1-name.png)
+
+2. Choose **Private**, so that your homework is not public.
+
+    ![The visibility menu, set to Private, outlined in red](../images/onboarding/github-repo-2-private.png)
+
+3. **Leave these off:** no README, no .gitignore and no license.
+
+    ![The README switch set to Off, and the menus set to No .gitignore and No license, all outlined in red](../images/onboarding/github-repo-3-all-off.png)
+
+4. Click **Create repository**.
+
+    ![The green Create repository button outlined in red](../images/onboarding/github-repo-4-create.png)
+
+</div>
 
 !!! warning "Why leave everything off?"
     You already have a README and a `.gitignore`. If GitHub creates its own, the two copies
     disagree and your push is rejected.
 
-<!-- SCREENSHOT NEEDED: github.com/new, with README, .gitignore and license all off -->
-
 ## 6. Connect and push
 
-GitHub now shows a page of commands. You need only these three. In the first one, replace
-`your-username` with your GitHub username:
+GitHub now shows a page with your repository's address near the top:
+
+<div class="photo-steps one-column" markdown>
+
+1. Click **SSH**.
+
+    ![The top of the new repository page with the SSH button outlined in red](../images/onboarding/github-address-1-click-ssh.png)
+
+2. The address now starts with `git@github.com:`. The word after it is your username.
+
+    ![The same page with the address git@github.com:HarlanHeilman/phys-511.git outlined in red](../images/onboarding/github-address-2-copy.png)
+
+</div>
+
+The page also lists many commands. You need only these three. In the first one, replace
+`your-username` with your GitHub username, so that it matches the address on your page:
 
 ```bash
 git remote add origin git@github.com:your-username/phys-511.git
