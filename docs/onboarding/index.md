@@ -23,6 +23,16 @@ You will set up four tools. Each one has a single job:
 
 Work through them in order. You only do this setup once.
 
+??? info "If you have used Google Colab"
+    A few things are different here:
+
+    - Your files are on your own computer, not in Google Drive.
+    - Notebooks do not save themselves. You save them with `Ctrl+S` or `Cmd+S`.
+    - Saving is not a backup. `git push` puts a copy on GitHub.
+    - You add packages with `uv add` in the terminal, not with `pip install` in a cell.
+    - Your code runs on your computer, with the Python in your project's `.venv` folder, and
+      not on Google's servers.
+
 !!! tip "If you get stuck"
     Read the last line of the error message first. It usually says what went wrong. If it
     does not make sense, copy the whole message and bring it to class.

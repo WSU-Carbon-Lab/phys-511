@@ -13,8 +13,16 @@ the same email address you gave Git.
 An SSH key is a pair of files. The **private key** stays on your computer. The **public
 key**, whose name ends in `.pub`, is the one you give to GitHub.
 
-Open a terminal in VS Code with **Terminal → New Terminal**, and see whether you already
-have a pair:
+Open a terminal in VS Code with **Terminal → New Terminal**. It is the same kind of terminal
+as before, and it starts in your project folder. The line where you type shows `phys-511`:
+
+![The terminal at the bottom of VS Code, with phys-511 outlined in red](../images/onboarding/vscode-terminal-1-prompt.png)
+
+??? failure "Windows shows red text: `running scripts is disabled on this system`"
+    You can ignore this. VS Code tried to turn on your virtual environment, and Windows
+    blocked the script. `uv run` and `git` still work.
+
+See whether you already have a pair:
 
 ```bash
 ls ~/.ssh
@@ -24,6 +32,8 @@ ls ~/.ssh
 - If you see an error, or those names are not there, continue with step 3.
 
 ## 3. Create a key
+
+Use your own email address here:
 
 ```bash
 ssh-keygen -t ed25519 -C "your.email@example.com"

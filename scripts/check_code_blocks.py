@@ -49,6 +49,7 @@ DOCS = Path(__file__).resolve().parent.parent / "docs"
 FILES = DOCS / "files"
 IMAGES = DOCS / "images" / "output"
 NOTEBOOKS = {
+    "hello": ["onboarding/3-vscode-notebooks.md"],
     "python-basics": [
         "python/1-storing-data.md",
         "python/2-making-data.md",

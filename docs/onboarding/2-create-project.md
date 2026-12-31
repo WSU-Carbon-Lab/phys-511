@@ -21,6 +21,8 @@ To see which folder you are in at any time, run `pwd` (*print working directory*
 
 ## Create it
 
+Run this command only once:
+
 ```bash
 uv init --package --python 3.13 phys-511
 ```
@@ -31,7 +33,11 @@ This makes a folder called `phys-511`. Move into it:
 cd phys-511
 ```
 
-From now on, run every command from inside this folder.
+Run `pwd` to check. The path should end in one `phys-511`, such as
+`C:\Users\your-name\phys-511` on Windows or `/Users/your-name/phys-511` on macOS.
+
+From now on, run every command from inside this folder. A new terminal starts in your home
+folder, so run `cd ~/phys-511` first.
 
 ## Add packages
 
@@ -41,6 +47,8 @@ that other people have written and shared. Add the ones for this course:
 ```bash
 uv add numpy scipy pandas matplotlib ipykernel "ezfit>=0.5"
 ```
+
+It prints a long list of packages. That is normal.
 
 | Package | What you will use it for |
 |---|---|
@@ -61,6 +69,8 @@ uv run python -c "import numpy, scipy, pandas, matplotlib, ezfit; print('All pac
 All packages OK
 ```
 
+The first time, this can take a while, and you may also see a line about a font cache.
+
 ## Add folders for your work
 
 ```bash
@@ -70,6 +80,8 @@ mkdir notebooks
 ```bash
 mkdir data
 ```
+
+Windows prints a small table after each one. That is fine.
 
 `notebooks` is for the code you write in class. `data` is for the measurements you load.
 
@@ -91,8 +103,8 @@ are for.
 | `.venv/` | Python and your packages: the **virtual environment** | Never |
 | `.git/` | Git's history of your project | Never |
 
-Names that start with a dot are hidden by default, so you may not see them in Finder or
-File Explorer.
+On macOS, Finder hides names that start with a dot, and most Linux file managers do too.
+The files are still there.
 
 ??? info "What is a virtual environment?"
     It is a private copy of Python and its packages that belongs to one project. Two

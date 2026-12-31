@@ -8,20 +8,45 @@ anything else, because VS Code looks for your packages inside the open folder.
 1. Open VS Code. If it was already open, quit it and open it again so that it finds the
    tools you just installed.
 2. Choose **File → Open Folder**.
-3. Go to your home folder, select `phys-511`, and open it.
-4. If VS Code asks whether you trust the authors of the files, choose **Yes**. The author
-   is you.
+3. Go to your home folder, select `phys-511`, and open it. To find your home folder on
+   Windows, click the address bar at the top of the window, paste `%USERPROFILE%`, and press
+   **Enter**.
 
-The panel on the left now shows `notebooks`, `data`, `pyproject.toml` and the rest. If you
-see only one item called `phys-511`, you opened the folder above it. Open the folder again.
+Then look at the VS Code window:
+
+<div class="photo-steps" markdown>
+
+1. If VS Code asks whether you trust the authors of the files, click **Yes**. The author is you.
+
+    ![The question Do you trust the authors of the files in this folder, with the Yes button outlined in red](../images/onboarding/vscode-folder-1-trust.png)
+
+2. The panel on the left now shows your project.
+
+    ![The Explorer panel, with PHYS-511 at the top and data, notebooks, pyproject.toml and the other files below it, outlined in red](../images/onboarding/vscode-folder-2-open.png)
+
+</div>
+
+If you see only one item called `phys-511`, you opened the folder above it. Open the folder
+again. You can ignore the letter `U` next to some files. It means that Git is not saving them
+yet, and you will take care of that on a later page.
 
 ## 2. Install two extensions
 
 VS Code does not know about Python until you add it.
 
-1. Open the Extensions panel with `Ctrl+Shift+X` (Windows, Linux) or `Cmd+Shift+X` (macOS).
-2. Search for **Python**, and install the one published by **Microsoft**.
-3. Search for **Jupyter**, and install the one published by **Microsoft**.
+Open the Extensions panel with `Ctrl+Shift+X` (Windows, Linux) or `Cmd+Shift+X` (macOS). Then:
+
+<div class="photo-steps" markdown>
+
+1. Search for `Python`. Find the one by **Microsoft**, and click **Install**.
+
+    ![The Extensions panel with Python in the search box, and the Install button of the Microsoft Python extension outlined in red](../images/onboarding/vscode-extension-1-python.png)
+
+2. Search for `Jupyter`, and do the same.
+
+    ![The Extensions panel with Jupyter in the search box, and the Install button of the Microsoft Jupyter extension outlined in red](../images/onboarding/vscode-extension-2-jupyter.png)
+
+</div>
 
 ## 3. Select the Python interpreter
 
@@ -44,6 +69,7 @@ with `Ctrl+Shift+P` (Windows, Linux) or `Cmd+Shift+P` (macOS). Then:
 </div>
 
 Your list will look a little different, because it shows every Python on your computer.
+On Windows, the path ends in `.venv\Scripts\python.exe`.
 
 ??? info "Another way to do the same thing"
     When a `.py` file is open, the name of your environment is a button at the bottom right
@@ -70,13 +96,23 @@ Your list will look a little different, because it shows every Python on your co
 A **notebook** is a document made of **cells**. Some cells hold code, and their results
 appear right below them. Others hold text.
 
+<div class="photo-steps" markdown>
+
 1. In the left panel, right-click the `notebooks` folder and choose **New File**.
-2. Name it `hello.ipynb`. The ending `.ipynb` is what makes it a notebook.
+
+    ![The menu that opens on the notebooks folder, with New File outlined in red](../images/onboarding/vscode-new-file-1-menu.png)
+
+2. Type `hello.ipynb` and press **Enter**. The ending `.ipynb` is what makes it a notebook.
+
+    ![The Explorer panel with hello.ipynb typed in the name box under notebooks, outlined in red](../images/onboarding/vscode-new-file-2-name.png)
+
+</div>
 
 ## 5. Choose the kernel
 
 The **kernel** is the running copy of Python behind your notebook. It runs each cell and
-remembers the results.
+remembers the results. You choose `.venv` again here because the interpreter is for `.py`
+files and VS Code itself, and the kernel is for this one notebook.
 
 <div class="photo-steps" markdown>
 
@@ -100,9 +136,12 @@ remembers the results.
 
 ??? info "Why are there several kernels to choose from?"
     Every project has its own Python and its own packages, so each one can be a kernel. You
-    may also see a Python that came with your computer. If you choose the wrong one, your
-    code may stop with `ModuleNotFoundError`, because that Python does not have your
-    packages. The fix is to click the kernel name and choose `.venv`.
+    may also see a Python that came with your computer, or Anaconda's `base`. If you
+    choose the wrong one, your code may stop with `ModuleNotFoundError`, because that Python
+    does not have your packages. The fix is to click the kernel name and choose `.venv`.
+
+    If you need a package that is not in your project yet, `pip install` in a cell does not
+    work here. Run `uv add` and the package's name in the terminal.
 
 ## 6. Run your first cell
 
@@ -122,6 +161,7 @@ A new notebook has no cells, so add one:
 
 Click in the cell and type:
 
+<!-- no-check -->
 ```python
 print("Hello, Phys 511!")
 ```
@@ -134,6 +174,36 @@ Hello, Phys 511!
 
 [`print`](https://docs.python.org/3/library/functions.html#print) shows whatever you put
 between the parentheses. The quotation marks tell Python that this is text.
+
+### Your first plot
+
+This is a preview. You will build it yourself, one line at a time, in
+[Functions](../python/3-functions.md) and [Plotting](../python/4-plotting.md). For now, click
+**+ Code** again, copy all of this into the new cell, and press `Shift+Enter`:
+
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+
+
+def p_pol(theta):
+    theta_rad = np.deg2rad(theta)
+    return np.cos(theta_rad) ** 2
+
+
+theta = np.linspace(0, 180, 200)
+p_data = p_pol(theta)
+
+plt.plot(theta, p_data)
+plt.xlabel("Scattering angle (degrees)")
+plt.ylabel("Relative intensity")
+plt.show()
+```
+
+![Plot of relative intensity against scattering angle, falling from 1 at 0 degrees to 0 at 90 and rising back to 1 at 180](../images/output/onboarding-first-plot.png)
+
+This is how strongly p-polarized X-rays scatter at each angle, $\cos^2\theta$. At 90° they do
+not scatter at all.
 
 ## 7. Add some text
 
@@ -164,7 +234,19 @@ $$
 
 [More about equations](https://en.wikibooks.org/wiki/LaTeX/Mathematics).
 
-Save the notebook with `Ctrl+S` (Windows, Linux) or `Cmd+S` (macOS).
+**Save the notebook.** Notebooks here do not save themselves. Look at the notebook's tab:
+
+<div class="photo-steps" markdown>
+
+1. A dot means that it is not saved yet. Press `Ctrl+S` (Windows, Linux) or `Cmd+S` (macOS).
+
+    ![The hello.ipynb tab with a dot after the name, outlined in red](../images/onboarding/vscode-save-1-dot.png)
+
+2. The dot becomes an **×**. Your work is saved.
+
+    ![The hello.ipynb tab with an x after the name, outlined in red](../images/onboarding/vscode-save-2-saved.png)
+
+</div>
 
 ## 8. Close it and come back
 

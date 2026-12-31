@@ -3,7 +3,7 @@
 Now you will save your project to GitHub. You are doing this before any real work so that
 connection problems show up today, and not when you are in a hurry.
 
-**Errors are normal here.** Under each step there are closed boxes with the errors that people
+**Errors are normal here.** Under each step there are closed notes with the errors that people
 meet at that point. If your message matches one, open it and follow the fix. None of the fixes
 delete your files.
 
@@ -73,15 +73,21 @@ The dot means "everything in this folder":
 git add .
 ```
 
-Run `git status` again. The same files are now listed under **Changes to be committed**.
-They are in the box.
+Run `git status` again. The same files are now listed under **Changes to be committed**,
+and folders are listed file by file. They are in the box.
 
 ??? failure "I got a warning: `LF will be replaced by CRLF`"
     This is common on Windows. It is about how lines end in text files, and it is harmless.
-    Carry on.
+    You can continue.
 
 ??? failure "I added a file by mistake"
-    Take it out of the box. This does not change the file itself:
+    Take it out of the box. The file itself stays on your computer. Before your first commit:
+
+    ```bash
+    git rm --cached path/to/file
+    ```
+
+    After your first commit, use this instead:
 
     ```bash
     git restore --staged path/to/file
@@ -96,10 +102,19 @@ git commit -m "Set up project and first notebook"
 The text after `-m` is the **message**. Say what you did, so that you can find it later.
 `Add gold form factor plot` is useful. `stuff` is not.
 
-Your work is now saved on your computer.
+Git prints something like this, then a line for each of the other files:
 
-??? failure "I got `Please tell me who you are`"
-    Git needs your name and email. Run these with your own details, then commit again:
+```text
+[main (root-commit) fa51ae6] Set up project and first notebook
+ 7 files changed, 1516 insertions(+)
+ create mode 100644 .gitignore
+```
+
+This means it **worked**. Your numbers will be different. Your work is now saved on your
+computer.
+
+??? failure "I got `Please tell me who you are` or `configured automatically`"
+    Git needs your name and email. Run these with your own details:
 
     ```bash
     git config --global user.name "Your Name"
@@ -109,7 +124,14 @@ Your work is now saved on your computer.
     git config --global user.email "your.email@example.com"
     ```
 
-??? failure "I got `no changes added to commit`"
+    If Git said `Please tell me who you are`, commit again. If it said that your name and email
+    `were configured automatically`, it did commit, but with a name it guessed. Correct it:
+
+    ```bash
+    git commit --amend --reset-author --no-edit
+    ```
+
+??? failure "I got `nothing added to commit` or `no changes added to commit`"
     You skipped `git add`. Run it, then commit again:
 
     ```bash
@@ -129,7 +151,7 @@ Your work is now saved on your computer.
 
     Then commit again, with `-m` and a message.
 
-Next, give your work a home on GitHub.
+Next, create a place for your work on GitHub.
 
 ## 5. Create an empty repository on GitHub
 
@@ -203,11 +225,12 @@ This sends it. The `-u` tells Git to remember where to send your work, so from n
 **Refresh the page on GitHub.** Your files are there, and your README is on the front page.
 If so, skip to [step 7](#7-do-it-again).
 
-If you got an error, open the box that matches it:
+If you got an error, open the note that matches it:
 
 ??? failure "I got `Permission denied (publickey)`"
     GitHub does not recognize your computer. Go back to
     [Connect to GitHub](5-connect-github.md#6-test-it) and run the test there.
+    If the test works but the push still fails, bring it to class.
 
 ??? failure "I got `remote origin already exists`"
     You already ran `git remote add`. In case the address was wrong, set it again:
@@ -264,7 +287,7 @@ If you got an error, open the box that matches it:
 
     1. Go to [github.com/new](https://github.com/new) and create a repository with a different
        name, such as `phys-511-work`. Leave the README, .gitignore and license off.
-    2. Point your project at it, and push:
+    2. Give your project the new address, and push:
 
     ```bash
     git remote set-url origin git@github.com:your-username/phys-511-work.git
@@ -297,6 +320,8 @@ git push
 ```
 
 Refresh GitHub, click `notebooks`, then `hello.ipynb`. Your new cell is there.
+Now click **History**, at the top right, above the notebook. Both of your saves are listed,
+with their messages. Git has kept both versions.
 
 ## When should I commit?
 
@@ -322,7 +347,8 @@ tells you what to do.
 
 ??? failure "`[rejected] main -> main (fetch first)`, and it worked before"
     GitHub has work that your computer does not. Perhaps you used another computer, or edited
-    a file on the website. Commit your own work first, then bring in the rest:
+    a file on the website. Commit your own work first, then get the new work
+    from GitHub:
 
     ```bash
     git pull --rebase
@@ -335,15 +361,17 @@ tells you what to do.
     If `git pull` says `You have unstaged changes`, commit them and try again.
 
 ??? failure "`CONFLICT (content): Merge conflict in ...`"
-    The same part of a file changed in two places, and Git wants you to choose. To go back to
-    where you were before the pull:
+    The same part of a file changed in two places, and Git wants you to choose. Do not run
+    `git add .` now, because it can save a broken notebook. Go back to where you were before the
+    pull:
 
     ```bash
     git rebase --abort
     ```
 
-    Your work is safe. Conflicts in notebooks are hard to fix by hand, so ask for help the
-    first time. [How conflicts work](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/about-merge-conflicts).
+    Your work is safe on your computer, but it is not on GitHub yet, and `git push` will still
+    be refused. Stop here and ask for help, because conflicts in notebooks are hard to fix by
+    hand. [How conflicts work](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/about-merge-conflicts).
 
 ??? failure "I committed too early"
     If you have **not pushed yet**, undo the commit. Your files stay as they are:
@@ -351,6 +379,9 @@ tells you what to do.
     ```bash
     git reset --soft HEAD~1
     ```
+
+    If Git says `ambiguous argument 'HEAD~1'`, this is your only commit, and this command cannot
+    undo it. Leave it as it is, make your changes, and commit again.
 
 ??? failure "`this exceeds GitHub's file size limit of 100.00 MB`"
     If the file was in your latest commit, undo the commit and take the file out of the box:
@@ -365,6 +396,9 @@ tells you what to do.
 
     Add the file's name to `.gitignore`, so that it is not added again. Then run `git add .`,
     commit, and push.
+
+    If Git says `ambiguous argument 'HEAD~1'`, or the file is in an older commit, stop and bring
+    it to class. Your files are safe.
 
 !!! warning "Two things to avoid"
     - **Do not use `--force`** because a website told you to. It can erase work on GitHub.

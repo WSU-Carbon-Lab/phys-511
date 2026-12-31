@@ -11,7 +11,7 @@ not need any programming experience.
 | Have VS Code, uv and GitHub working | [Python Basics](python/index.md) |
 | Have a Git error | [Your First Commit](onboarding/6-first-commit.md), which has the common fixes |
 | Forgot the name of a function | [Quick Reference](python/reference.md) |
-| Know Python and want to model scattering | [SAXS Analysis](saxs/sphere/index.md) |
+| Know Python, have a working setup, and want to model scattering | [SAXS Analysis](saxs/sphere/index.md) |
 
 ## The chapters
 

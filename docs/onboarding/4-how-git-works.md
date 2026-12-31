@@ -20,7 +20,8 @@ history, so you can share it and so that a lost laptop does not mean lost work.
 
 ## Where your work lives
 
-Your work moves through four places. A command moves it from each place to the next:
+Your work is copied through four places, one command at a time. Your files stay in your folder
+the whole time:
 
 ```mermaid
 flowchart TD
@@ -32,10 +33,11 @@ flowchart TD
 - **Your folder** holds the files you edit.
 - The **staging area** holds what you have chosen for the next save.
 - The **history** is every save you have made, on your own computer.
-- **GitHub** has a copy of that history online.
+- **GitHub** has a copy of that history online. Unlike Google Drive, it gets nothing until you
+  run `git push`.
 
-Think of mailing a package. `git add` puts things in the box. `git commit` seals the box
-and writes a label on it. `git push` sends it.
+Think of mailing a package. `git add` puts things in the box, which is the staging area.
+`git commit` seals the box and writes a label on it. `git push` sends a copy to GitHub.
 
 ## The four commands
 
