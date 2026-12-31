@@ -43,7 +43,7 @@
         </div>
         <div class="controls">
             <div class="pair">
-                {{ choices("packing", "Packing", [("stacked", "Stacked"), ("slipped", "Slipped"), ("bricks", "Bricks"), ("herringbone", "Herringbone")]) }}
+                {{ choices("packing", "Packing", [("herringbone", "Herringbone"), ("stacked", "Stacked"), ("slipped", "Slipped"), ("bricks", "Bricks")]) }}
                 {{ choices("facing", "Facing", [("edge", "Edge-on"), ("face", "Face-on")]) }}
             </div>
             {{ slider("giwaxs-tilt", "Misalignment", 2, 61, 1, 8) }}
@@ -55,8 +55,8 @@
             you see are drawn: none come from the direction into the page. The crystals point every
             way in the plane of the film, as in most spin-coated films, and are 100 Å wide. The color
             is on a log scale over three decades. Refraction and absorption at the grazing angle, the amorphous
-            halo and the substrate are left out. The empty wedge is where 10 keV X-rays cannot reach
-            at this angle.</p>
+            halo and the substrate are left out. The arcs stop at the missing wedge, which 10 keV
+            X-rays cannot reach at this angle.</p>
         </details>
     </div>
 </figure>

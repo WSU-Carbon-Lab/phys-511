@@ -207,7 +207,7 @@
   font-weight: 500;
 }
 
-#home-figure :is(.grid, .frame) {
+#home-figure .grid {
   fill: none;
   stroke: var(--border);
 }
@@ -234,6 +234,10 @@
   stroke-width: 2px;
 }
 
+#home-figure .dot.arrangement {
+  fill: var(--arrangement);
+}
+
 #home-figure :is(.particle, .molecule) {
   fill: color-mix(in oklab, var(--link) 14%, var(--background));
   stroke: var(--link);
@@ -241,12 +245,8 @@
   stroke-width: 1.5px;
 }
 
-#home-figure .molecule:not(.own) {
-  opacity: 0.35;
-}
-
 #home-figure .substrate {
-  stroke: var(--muted-foreground);
+  stroke: var(--foreground);
   stroke-width: 2px;
 }
 
@@ -265,13 +265,6 @@
 #home-figure .detector {
   cursor: crosshair;
   fill: transparent;
-}
-
-#home-figure .mark {
-  fill: transparent;
-  pointer-events: none;
-  stroke: var(--arrangement);
-  stroke-width: 2px;
 }
 
 #home-figure .handle {

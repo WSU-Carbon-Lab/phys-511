@@ -429,8 +429,9 @@
 		const tilt = byId("giwaxs-tilt");
 
 		const WAVEVECTOR = 5.068; // of 10 keV X-rays, inverse angstrom
-		const RANGE = { left: -0.45, right: 2.15, top: 2.3 }; // inverse angstrom
+		const Q_MAX = 2.25; // edge of the pattern, inverse angstrom
 		const DECADES = 3;
+		const MARGIN = { right: 6, bottom: 44, left: 42 };
 		const FILM = { width: 30, height: 32 }; // the piece that is drawn, angstroms
 		const CRYSTAL_SIZE = 100; // angstroms
 		const LIMITS = {
@@ -450,7 +451,7 @@
 			return { ...p, gamma: 90 * RADIANS, tilt: p.tilt * RADIANS, thickness: 2 };
 		};
 
-		let crystal = preset("stacked");
+		let crystal = preset("herringbone");
 		let selected = null; // [h, k] of the peak that the reader points at
 		let held = null; // handle in use
 		let view; // positions on the page
@@ -463,41 +464,98 @@
 			const width = svg.clientWidth;
 			const height = svg.clientHeight;
 			const wide = width >= 440;
-			const filmWidth = wide ? width * 0.31 : Math.min(width * 0.7, 230);
-			const scale = filmWidth / FILM.width;
-			const left = wide ? filmWidth + 70 : 34;
-			const above = wide ? 0 : FILM.height * scale + 30;
-			const unit = Math.min(
-				(width - left - 6) / (RANGE.right - RANGE.left),
-				(height - above - 88) / RANGE.top,
+			// The pattern is a quarter of a disk. The film stands in the corner that
+			// it leaves empty, on the same line: the horizon of the sample. On a
+			// phone it stands below.
+			const top = wide ? 14 : 48;
+			const film = wide ? 168 : 230;
+			const scale = film / FILM.width;
+			const reach = Math.min(
+				width - MARGIN.left - (wide ? film + 24 : 0) - MARGIN.right,
+				height - top - MARGIN.bottom - (wide ? 0 : FILM.height * scale + 40),
 			);
-			const box = {
-				x: left,
-				width: unit * (RANGE.right - RANGE.left),
-				height: unit * RANGE.top,
-			};
-			box.y = height - 44 - box.height;
+			const unit = reach / Q_MAX;
+			const horizon = top + reach;
+			const right = width - MARGIN.right;
 			view = {
-				box,
+				top,
+				reach,
 				unit,
 				scale,
-				left: wide ? 0 : (width - filmWidth) / 2,
-				// the film stands level with the detector
-				ground: wide ? box.y + box.height : FILM.height * scale,
-				x: (qr) => box.x + (qr - RANGE.left) * unit,
-				y: (qz) => box.y + box.height - qz * unit,
+				left: wide ? right - film : (width - film) / 2,
+				ground: wide ? horizon : height - 26,
+				x: (qr) => MARGIN.left + qr * unit,
+				y: (qz) => horizon - qz * unit,
 			};
+			const { x, y, left, ground } = view;
 
 			svg.replaceChildren();
 			const clip = draw(draw(svg, "defs"), "clipPath", { id: "giwaxs-film" });
 			draw(clip, "rect", {
-				x: view.left,
-				y: view.ground - FILM.height * scale,
-				width: filmWidth,
+				x: left,
+				y: ground - FILM.height * scale,
+				width: film,
 				height: FILM.height * scale,
 			});
 
-			// the film on its substrate
+			// distances from the beam, as the grid
+			for (const q of [1, 2]) {
+				const r = q * unit;
+				draw(svg, "path", {
+					class: "grid",
+					d: `M${x(0)},${y(q)}A${r},${r} 0 0 1 ${x(q)},${horizon}`,
+				});
+				draw(
+					svg,
+					"text",
+					{ x: x(0) - 8, y: y(q) + 4, "text-anchor": "end" },
+					`${q}`,
+				);
+			}
+			// the edge of the missing wedge, where the arcs stop
+			const edge = [];
+			for (let qz = 0; Math.hypot(S.wedge(qz, WAVEVECTOR), qz) < Q_MAX; qz += 0.05) {
+				edge.push([x(S.wedge(qz, WAVEVECTOR)), y(qz)]);
+			}
+			draw(svg, "path", { class: "grid", d: path(edge) });
+			for (const q of [0, 1, 2]) {
+				draw(svg, "line", {
+					class: "axis",
+					x1: x(q),
+					x2: x(q),
+					y1: horizon,
+					y2: horizon + 5,
+				});
+				draw(
+					svg,
+					"text",
+					{ x: x(q), y: horizon + 19, "text-anchor": "middle" },
+					`${q}`,
+				);
+			}
+			draw(svg, "line", {
+				class: "axis",
+				x1: x(0),
+				x2: x(Q_MAX),
+				y1: horizon,
+				y2: horizon,
+			});
+			draw(
+				svg,
+				"text",
+				{ x: x(Q_MAX), y: horizon + 37, "text-anchor": "end" },
+				"In plane q (Å^-1)",
+			);
+			draw(
+				svg,
+				"text",
+				{
+					transform: `translate(${x(0) - 24},${y(Q_MAX)}) rotate(-90)`,
+					"text-anchor": "end",
+				},
+				"Out of plane q (Å^-1)",
+			);
+
 			parts = {
 				molecules: draw(svg, "g"),
 				planes: draw(svg, "path", {
@@ -505,86 +563,36 @@
 					"clip-path": "url(#giwaxs-film)",
 				}),
 				cell: draw(svg, "path", { class: "cell" }),
+				caption: draw(svg, "text", {
+					x: left + film,
+					y: ground + 19,
+					"text-anchor": "end",
+				}),
+				rule: draw(svg, "line", { class: "rule", x1: x(0), y1: horizon }),
+				dot: draw(svg, "circle", { class: "dot arrangement", r: 5 }),
+				title: draw(svg, "text", {
+					class: "value",
+					x: right,
+					y: 20,
+					"text-anchor": "end",
+				}),
+				detail: draw(svg, "text", { x: right, y: 39, "text-anchor": "end" }),
+				detector: draw(svg, "path", {
+					class: "detector",
+					d: `M${x(0)},${horizon}V${y(Q_MAX)}A${reach},${reach} 0 0 1 ${x(Q_MAX)},${horizon}Z`,
+					tabindex: 0,
+					role: "slider",
+					"aria-label": "Peaks of the pattern",
+				}),
 			};
 			draw(svg, "line", {
 				class: "substrate",
-				x1: view.left,
-				x2: view.left + filmWidth,
-				y1: view.ground + 1,
-				y2: view.ground + 1,
+				x1: left,
+				x2: left + film,
+				y1: ground,
+				y2: ground,
 			});
-			parts.caption = draw(svg, "text", { x: view.left, y: view.ground + 19 });
-
-			// the detector
-			draw(svg, "rect", { class: "frame", ...box });
-			for (const q of [0, 1, 2]) {
-				draw(svg, "line", {
-					class: "axis",
-					x1: view.x(q),
-					x2: view.x(q),
-					y1: box.y + box.height,
-					y2: box.y + box.height + 5,
-				});
-				draw(
-					svg,
-					"text",
-					{ x: view.x(q), y: box.y + box.height + 18, "text-anchor": "middle" },
-					`${q}`,
-				);
-				draw(svg, "line", {
-					class: "axis",
-					x1: box.x - 5,
-					x2: box.x,
-					y1: view.y(q),
-					y2: view.y(q),
-				});
-				draw(
-					svg,
-					"text",
-					{ x: box.x - 9, y: view.y(q) + 4, "text-anchor": "end" },
-					`${q}`,
-				);
-			}
-			draw(
-				svg,
-				"text",
-				{
-					x: box.x + box.width,
-					y: box.y + box.height + 36,
-					"text-anchor": "end",
-				},
-				"In plane q (Å^-1)",
-			);
-			draw(
-				svg,
-				"text",
-				{
-					transform: `translate(${box.x - 24},${box.y}) rotate(-90)`,
-					"text-anchor": "end",
-				},
-				"Out of plane q (Å^-1)",
-			);
-			parts.mark = draw(svg, "circle", { class: "mark", r: 7 });
-			const detector = draw(svg, "rect", {
-				class: "detector",
-				...box,
-				tabindex: 0,
-				role: "slider",
-				"aria-label": "Peaks of the pattern",
-			});
-			parts.detector = detector;
-			parts.title = draw(svg, "text", {
-				class: "value",
-				x: box.x + box.width,
-				y: box.y - 26,
-				"text-anchor": "end",
-			});
-			parts.detail = draw(svg, "text", {
-				x: box.x + box.width,
-				y: box.y - 9,
-				"text-anchor": "end",
-			});
-
+			const { detector } = parts;
 			for (const type of ["pointermove", "pointerdown"]) {
 				detector.addEventListener(type, (event) => {
 					const frame = svg.getBoundingClientRect();
@@ -592,7 +600,7 @@
 					let best = 40;
 					selected = null;
 					for (const p of shownPeaks()) {
-						const d = Math.hypot(view.x(p.at[0]) - px, view.y(p.at[1]) - py);
+						const d = Math.hypot(x(p.at[0]) - px, y(p.at[1]) - py);
 						if (d < best) {
 							best = d;
 							selected = [p.h, p.k];
@@ -614,9 +622,8 @@
 			});
 			detector.addEventListener("focus", () => {
 				if (!selected && detector.matches(":focus-visible")) {
-					const list = shownPeaks();
-					const best = list.reduce((m, n) => (n.f2 > m.f2 ? n : m), list[0]);
-					selected = best && [best.h, best.k];
+					const peak = landmark(shownPeaks());
+					selected = peak && [peak.h, peak.k];
 					refresh();
 				}
 			});
@@ -776,17 +783,27 @@
 				if (p.h < 0 || (p.h === 0 && p.k < 0)) {
 					continue;
 				}
-				const at = [Math.abs(p.qr), Math.abs(p.qz)];
+				// a peak in the missing wedge is marked where its arc comes out
+				const out = p.q ** 2 / (2 * WAVEVECTOR) + 0.05;
+				const qr = Math.max(Math.abs(p.qr), Math.min(out, p.q));
+				const at = [qr, Math.sqrt(Math.max(p.q ** 2 - qr ** 2, 0))];
 				if (
 					p.f2 / p.q ** 2 > strongest * 2e-3 &&
-					at[0] < RANGE.right &&
-					at[1] < RANGE.top
+					p.q < Q_MAX
 				) {
 					list.push({ ...p, at });
 				}
 			}
 			return list;
 		};
+
+		// what the dot shows until the reader points at a peak: the strongest one
+		// that is not only between the layers
+		const landmark = (list) =>
+			list.reduce(
+				(best, p) => (p.h && p.f2 > (best?.f2 ?? 0) ? p : best),
+				list[0],
+			);
 
 		const index = (n) => (n < 0 ? `${-n}\u0305` : `${n}`);
 
@@ -820,6 +837,7 @@
 					y <= FILM.height - up
 				);
 			};
+			const middle = toPage([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]);
 			for (let i = -14; i <= 14; i++) {
 				for (let j = -9; j <= 9; j++) {
 					const own = i === 0 && j === 0;
@@ -830,8 +848,11 @@
 						]);
 						const angle = crystal.faceOn ? Math.PI / 2 - m.tilt : m.tilt;
 						if (own || inside(at, angle)) {
+							// they fade away from the cell
+							const far = Math.hypot(at[0] - middle[0], at[1] - middle[1]);
 							draw(parts.molecules, "rect", {
 								...shape,
+								opacity: own ? 1 : clamp(0.62 - far / scale / 45, 0.15, 1).toFixed(2),
 								class: own ? "molecule own" : "molecule",
 								transform: `translate(${at.map((v) => v.toFixed(2))}) rotate(${(angle / RADIANS).toFixed(2)})`,
 							});
@@ -912,7 +933,7 @@
 			probe.width = probe.height = 1;
 			const context = probe.getContext("2d", { willReadFrequently: true });
 			const style = getComputedStyle(figure);
-			return ["--card", "--link", "--foreground"].map((name) => {
+			return ["--background", "--link", "--foreground"].map((name) => {
 				context.fillStyle = style.getPropertyValue(name);
 				context.fillRect(0, 0, 1, 1);
 				return [...context.getImageData(0, 0, 1, 1).data];
@@ -930,19 +951,16 @@
 		};
 
 		const drawPattern = () => {
-			const { box } = view;
-			const step = 1.5; // pixels of the page for each one computed
-			const columns = Math.round(box.width / step);
-			const rows = Math.round(box.height / step);
+			const { reach } = view;
+			const side = Math.round(reach / 1.5); // points computed on each side
 			Object.assign(canvas.style, {
-				left: `${box.x}px`,
-				top: `${box.y}px`,
-				width: `${box.width}px`,
-				height: `${box.height}px`,
+				left: `${MARGIN.left}px`,
+				top: `${view.top}px`,
+				width: `${reach}px`,
+				height: `${reach}px`,
 			});
-			if (canvas.width !== columns || canvas.height !== rows) {
-				canvas.width = columns;
-				canvas.height = rows;
+			if (canvas.width !== side) {
+				canvas.width = canvas.height = side;
 			}
 			const spread = tilt.valueAsNumber;
 			const powder = spread > 60;
@@ -950,37 +968,34 @@
 				kappa: powder ? 0 : 1 / (spread * RADIANS) ** 2,
 				size: CRYSTAL_SIZE,
 			});
-			const values = new Float32Array(columns * rows);
+			const pixel = Q_MAX / side;
+			const values = new Float32Array(side * side);
+			// how much of each point the detector sees: nothing in the missing
+			// wedge, and less and less at the outer edge
+			const seen = new Float32Array(side * side);
 			let highest = 0;
-			for (let row = 0; row < rows; row++) {
-				const qz = RANGE.top * (1 - (row + 0.5) / rows);
-				for (let column = 0; column < columns; column++) {
-					const qr =
-						RANGE.left +
-						((column + 0.5) / columns) * (RANGE.right - RANGE.left);
-					const value = intensity(qr, qz);
-					values[row * columns + column] = value;
-					highest = Math.max(highest, value);
+			for (let row = 0; row < side; row++) {
+				const qz = Q_MAX - (row + 0.5) * pixel;
+				const edge = S.wedge(qz, WAVEVECTOR);
+				for (let column = 0; column < side; column++) {
+					const at = row * side + column;
+					const qr = (column + 0.5) * pixel;
+					seen[at] =
+						clamp((qr - edge) / pixel + 0.5, 0, 1) *
+						clamp((Q_MAX - Math.hypot(qr, qz)) / 0.1, 0, 1);
+					if (seen[at] > 0) {
+						values[at] = intensity(qr, qz);
+						highest = Math.max(highest, values[at]);
+					}
 				}
 			}
 			const context = canvas.getContext("2d");
-			const image = context.createImageData(columns, rows);
-			for (let row = 0; row < rows; row++) {
-				const qz = RANGE.top * (1 - (row + 0.5) / rows);
-				const edge = S.wedge(qz, WAVEVECTOR);
-				for (let column = 0; column < columns; column++) {
-					const at = row * columns + column;
-					const qr =
-						RANGE.left +
-						((column + 0.5) / columns) * (RANGE.right - RANGE.left);
-					// the page shows through the wedge, whose edge is smooth
-					const pixel = (RANGE.right - RANGE.left) / columns;
-					const reached = clamp((Math.abs(qr) - edge) / pixel + 0.5, 0, 1);
-					const t = 1 + Math.log10(values[at] / highest) / DECADES;
-					const color = ramp[Math.round(clamp(t || 0, 0, 1) * 255)];
-					for (let n = 0; n < 4; n++) {
-						image.data[4 * at + n] = color[n] * (n === 3 ? reached : 1);
-					}
+			const image = context.createImageData(side, side);
+			for (let at = 0; at < values.length; at++) {
+				const t = 1 + Math.log10(values[at] / highest) / DECADES;
+				const color = ramp[Math.round(clamp(t || 0, 0, 1) * 255)];
+				for (let n = 0; n < 4; n++) {
+					image.data[4 * at + n] = color[n] * (n === 3 ? seen[at] : 1);
 				}
 			}
 			context.putImageData(image, 0, 0);
@@ -995,38 +1010,28 @@
 			}
 			peaks = S.reflections(crystal, 3.3);
 			const list = shownPeaks();
-			const peak = list.find(isSelected);
+			const pointed = list.find(isSelected);
+			const peak = pointed ?? landmark(list);
 			drawFilm();
-			drawPlanes(peak);
+			drawPlanes(pointed);
 			drawPattern();
 
-			for (const part of [parts.mark, parts.title, parts.detail]) {
-				part.style.display = peak ? "" : "none";
-			}
-			if (peak) {
-				const d = TAU / peak.q;
-				const lift = Math.atan2(peak.at[1], peak.at[0]) / RADIANS;
-				const where =
-					lift < 10 ? "in plane" : lift > 80 ? "out of plane" : `at ${lift.toFixed(0)}°`;
-				const position = list
-					.sort((m, n) => m.q - n.q)
-					.findIndex(isSelected);
-				set(parts.mark, {
-					cx: view.x(peak.at[0]),
-					cy: view.y(peak.at[1]),
-				});
-				set(parts.detector, {
-					"aria-valuemin": 1,
-					"aria-valuemax": list.length,
-					"aria-valuenow": position + 1,
-					"aria-valuetext": `${peak.h} ${peak.k}, spacing ${d.toFixed(2)} angstroms, ${where}`,
-				});
-				write(
-					parts.title,
-					`(${index(peak.h)}${index(peak.k)}) planes, ${d.toFixed(2)} Å apart`,
-				);
-				write(parts.detail, `q = ${peak.q.toFixed(2)} Å^-1, ${where}`);
-			}
+			const d = TAU / peak.q;
+			const position = list.sort((m, n) => m.q - n.q).indexOf(peak);
+			const [cx, cy] = [view.x(peak.at[0]), view.y(peak.at[1])];
+			set(parts.dot, { cx, cy });
+			set(parts.rule, { x2: cx, y2: cy });
+			set(parts.detector, {
+				"aria-valuemin": 1,
+				"aria-valuemax": list.length,
+				"aria-valuenow": position + 1,
+				"aria-valuetext": `${peak.h} ${peak.k}, q ${peak.q.toFixed(2)} per angstrom, spacing ${d.toFixed(2)} angstroms`,
+			});
+			write(parts.title, `q = ${peak.q.toFixed(2)} Å^-1`);
+			write(
+				parts.detail,
+				`(${index(peak.h)}${index(peak.k)}) planes, ${d.toFixed(2)} Å apart`,
+			);
 
 			message.textContent = S.overlaps(crystal)
 				? "These molecules overlap: give them more room."
