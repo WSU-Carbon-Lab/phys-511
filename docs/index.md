@@ -1,40 +1,32 @@
-# Simulating X-ray Scattering: A Practical Introduction
+# Physics 511: Python for X-ray Scattering
 
-This tutorial serves as an introduction to modeling X-ray scattering of soft materials using Python.
-Along the way you will learn how to manage your computing environment, track your work
-with version control, and create publication-quality figures.
+Learn to analyze X-ray scattering data with Python, starting from an empty computer. You do
+not need any programming experience.
 
-## Who this is for
+## Where to start
 
-This tutorial is written for undergraduate students with limited-to-no prior experience with scattering physics or data analysis in Python. A working knowledge of algebra is helpful and any experience with data manipulation is useful, but complete beginners should be able to follow along.
+| If you | Start here |
+|---|---|
+| Are new to all of this | [Getting Set Up](onboarding/index.md) |
+| Have VS Code, uv and GitHub working | [Python Basics](python/index.md) |
+| Have a Git error | [Your First Commit](onboarding/6-first-commit.md), which has the common fixes |
+| Forgot the name of a function | [Quick Reference](python/reference.md) |
+| Know Python and want to model scattering | [SAXS Analysis](saxs/sphere/index.md) |
 
-## What you will build
+## The chapters
 
-Each section builds on the last:
+1. **Onboarding and Python** takes you from installing the tools to loading, plotting,
+   cleaning and fitting data.
+2. **GIWAXS Analysis** will cover scattering from thin films. It is still being written.
+3. **SAXS Analysis** builds models of spheres, shells and lipid bilayers, and fits them to
+   data.
 
-| Section | Topic | What you will produce |
-|---|---|---|
-| **1** | Setup | A working Python environment, a GitHub repository, and your first interactive Jupyter notebook |
-| **2** | Sphere model | A function that computes and plots the X-ray scattering from a sphere of any size, including polydisperse samples |
-| **3** | Fitting data | Least-squares fitting with `scipy.optimize.curve_fit`, confidence bands, correlation matrices, and fitting a sphere model to noisy scattering data |
-| **4** | Shell models | Core-shell and hollow sphere models that connect directly to the physics of lipid vesicles |
-| **5** | Gaussian bilayer profiles | Continuous electron density profiles for symmetric and asymmetric POPC bilayers |
+## How the lessons work
 
-## What will you learn
-
-By the time you finish this tutorial, you will have working Python code that generates
-scattering curves like those measured in real experiments. You will also be able to use it to **fit** data and extract critical structural parameters of a nanoparticle.
-
-## How to use this tutorial
-
-Work through each section in order — every page assumes the setup from the pages before
-it.
-
-When you see a code block, open your Jupyter notebook and **type it out**. Typing
-rather than copying forces you to read every line and notice what each piece does.
-
-Exercises are provided to help you think about the material with available solutions.
+Each page introduces a few ideas, and each idea when you need it. Type the code yourself,
+run it, and look at the result before you read on. Boxes that are closed hold solutions and
+extra detail. You can skip the extra detail the first time.
 
 ---
 
-[**Start with Section 1: Setup →**](section1-setup/index.md)
+[**Get set up →**](onboarding/index.md)

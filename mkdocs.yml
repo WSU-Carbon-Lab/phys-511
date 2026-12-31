@@ -1,20 +1,26 @@
-site_name: Introduction to X-ray Scattering
+site_name: "Physics 511: Python for X-ray Scattering"
 site_description: >-
-  A practical introduction to SAXS modeling using Python and GitHub,
-  designed for undergraduate students and early-career researchers.
-site_url: https://als-rsoxs.github.io/tutorial-intro-saxsmodeling/
-repo_url: https://github.com/ALS-RSOXS/tutorial-intro-saxsmodeling
-repo_name: tutorial-intro-saxsmodeling
+  Learn Python, Git and X-ray scattering analysis from scratch, for students of
+  Physics 511.
+site_url: https://wsu-carbon-lab.github.io/phys-511/
+repo_url: https://github.com/WSU-Carbon-Lab/phys-511
+repo_name: phys-511
 edit_uri: edit/main/docs/
 
 docs_dir: docs
 site_dir: site
 
 theme:
-  name: rsoxs
+  name: wsu
   show_title: true
   show_stargazers: true  # set to true once repo_url is finalized
   topbar_sections: false
+  home:
+    figure: sphere
+    chapters:  # what the cards say
+      Onboarding and Python: Set up your computer, save your work to GitHub, and learn to load, plot and fit data with Python.
+      GIWAXS Analysis: Scattering from thin films. This chapter is being written.
+      SAXS Analysis: Model the scattering of spheres, shells and lipid bilayers, and fit it to data.
   katex_options:
     throwOnError: false
   features:
@@ -28,19 +34,12 @@ theme:
     - search.highlight
     - toc.follow
 
-extra:
-  als_group:
-    full_name: ALS RSOXS Group
-    acronym: REIXS
-    github_url: https://github.com/als-rsoxs
-    reixs_url: https://als.lbl.gov/science/photon-science-programs/rixs-program/
-
 plugins:
-  - rsoxs
   - search
 
 markdown_extensions:
   - admonition
+  - md_in_html
   - pymdownx.details
   - pymdownx.arithmatex:
       generic: true
@@ -66,43 +65,61 @@ extra_javascript:
 
 nav:
   - Home: index.md
-  - "Section 1: Setup":
-    - Overview: section1-setup/index.md
-    - Why Python?: section1-setup/1-why-python.md
-    - Installing uv: section1-setup/2-installing-uv.md
-    - Virtual Environments: section1-setup/3-virtual-environments.md
-    - Git and GitHub: section1-setup/4-git-github.md
-    - SSH Keys: section1-setup/5-ssh-keys.md
-    - VS Code and Jupyter: section1-setup/6-vscode-jupyter.md
-    - Your First Commit: section1-setup/7-first-commit.md
-  - "Section 2: Sphere Model":
-    - Overview: section2-sphere/index.md
-    - What is SAXS?: section2-sphere/1-what-is-saxs.md
-    - Scattering Length Density: section2-sphere/2-scattering-length-density.md
-    - The Sphere Form Factor: section2-sphere/3-sphere-form-factor.md
-    - q-Vectors in NumPy: section2-sphere/4-q-vectors-numpy.md
-    - Plotting on a Log Scale: section2-sphere/5-plotting-loglog.md
-    - Effect of Sphere Size: section2-sphere/6-effect-of-size.md
-    - Polydispersity: section2-sphere/7-polydispersity.md
-    - Commit Checkpoint: section2-sphere/8-commit-checkpoint.md
-  - "Section 3: Fitting Data":
-    - Overview: section3-fitting/index.md
-    - Chi-Squared and Fitting a Line: section3-fitting/1-chi-squared.md
-    - Interpreting the Results: section3-fitting/2-interpreting-results.md
-    - Fitting Scattering Data: section3-fitting/3-fitting-saxs.md
-  - "Section 4: Shell Models":
-    - Overview: section4-shells/index.md
-    - Core-Shell Sphere: section4-shells/1-core-shell-model.md
-    - Multiple Shells: section4-shells/2-multiple-shells.md
-    - The Hollow Sphere: section4-shells/3-hollow-sphere.md
-    - Connection to Vesicles: section4-shells/4-vesicle-connection.md
-  - "Section 5: Gaussian Bilayer Profiles":
-    - Overview: section5-gaussian/index.md
-    - Why Gaussian Profiles?: section5-gaussian/1-why-gaussian.md
-    - Building the Profile: section5-gaussian/2-building-the-profile.md
-    - Form Factor from a Profile: section5-gaussian/3-form-factor-from-profile.md
-    - Comparing to the Shell Model: section5-gaussian/4-comparing-to-shell-model.md
-    - Asymmetric Bilayer: section5-gaussian/5-asymmetric-bilayer.md
-  - Appendix:
-    - Remote Computing via SSH: appendix/remote-ssh.md
-    - Exercise Solutions: appendix/exercise-solutions.md
+  # Each entry at this level is a chapter: a card on the home page
+  - Onboarding and Python:
+    - Getting Set Up:
+      - Overview: onboarding/index.md
+      - Install the Tools: onboarding/1-install-tools.md
+      - Create Your Project: onboarding/2-create-project.md
+      - VS Code and Notebooks: onboarding/3-vscode-notebooks.md
+      - How Git Works: onboarding/4-how-git-works.md
+      - Connect to GitHub: onboarding/5-connect-github.md
+      - Your First Commit: onboarding/6-first-commit.md
+    - Python Basics:
+      - Overview: python/index.md
+      - Storing Data: python/1-storing-data.md
+      - Making and Checking Data: python/2-making-data.md
+      - Functions: python/3-functions.md
+      - Plotting: python/4-plotting.md
+      - Importing Data: python/5-importing-data.md
+      - Interpolating Data: python/6-interpolating-data.md
+    - Working with Measurements:
+      - More Ways to Plot: python/7-more-plots.md
+      - Cleaning Data: python/8-cleaning-data.md
+      - Finding Peaks: python/9-finding-peaks.md
+      - Fitting Data: python/10-fitting-data.md
+      - Quick Reference: python/reference.md
+  - GIWAXS Analysis:
+    - Overview: giwaxs/index.md
+  - SAXS Analysis:
+    - Sphere Model:
+      - Overview: saxs/sphere/index.md
+      - What is SAXS?: saxs/sphere/1-what-is-saxs.md
+      - Scattering Length Density: saxs/sphere/2-scattering-length-density.md
+      - The Sphere Form Factor: saxs/sphere/3-sphere-form-factor.md
+      - q-Vectors in NumPy: saxs/sphere/4-q-vectors-numpy.md
+      - Plotting on a Log Scale: saxs/sphere/5-plotting-loglog.md
+      - Effect of Sphere Size: saxs/sphere/6-effect-of-size.md
+      - Polydispersity: saxs/sphere/7-polydispersity.md
+      - Commit Checkpoint: saxs/sphere/8-commit-checkpoint.md
+    - Fitting Data:
+      - Overview: saxs/fitting/index.md
+      - Chi-Squared and Fitting a Line: saxs/fitting/1-chi-squared.md
+      - Interpreting the Results: saxs/fitting/2-interpreting-results.md
+      - Fitting Scattering Data: saxs/fitting/3-fitting-saxs.md
+    - Shell Models:
+      - Overview: saxs/shells/index.md
+      - Core-Shell Sphere: saxs/shells/1-core-shell-model.md
+      - Multiple Shells: saxs/shells/2-multiple-shells.md
+      - The Hollow Sphere: saxs/shells/3-hollow-sphere.md
+      - Connection to Vesicles: saxs/shells/4-vesicle-connection.md
+    - Gaussian Bilayer Profiles:
+      - Overview: saxs/gaussian/index.md
+      - Why Gaussian Profiles?: saxs/gaussian/1-why-gaussian.md
+      - Building the Profile: saxs/gaussian/2-building-the-profile.md
+      - Form Factor from a Profile: saxs/gaussian/3-form-factor-from-profile.md
+      - Comparing to the Shell Model: saxs/gaussian/4-comparing-to-shell-model.md
+      - Asymmetric Bilayer: saxs/gaussian/5-asymmetric-bilayer.md
+    - Appendix:
+      - Remote Computing via SSH: saxs/appendix/remote-ssh.md
+      - Exercise Solutions: saxs/appendix/exercise-solutions.md
