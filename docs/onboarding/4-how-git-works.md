@@ -16,7 +16,8 @@ homework_v2_FINAL_really.ipynb
 
 **Git** replaces this. You keep one file, and Git remembers every version you choose to
 save, with a note saying what changed. **GitHub** is a website that keeps a copy of that
-history, so you can share it and so that a lost laptop does not mean lost work.
+history, so you can share it and so that a lost laptop does not mean lost work. You will not
+hand in homework through GitHub. It is there for your own backup and history.
 
 ## Where your work lives
 

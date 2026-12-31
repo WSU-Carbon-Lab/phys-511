@@ -21,7 +21,8 @@ You will set up four tools. Each one has a single job:
 5. [Connect to GitHub](5-connect-github.md)
 6. [Your First Commit](6-first-commit.md), with fixes for common Git errors
 
-Work through them in order. You only do this setup once.
+Work through them in order, and finish them before you start the Python lessons. You only do
+this setup once.
 
 ??? info "If you have used Google Colab"
     A few things are different here:

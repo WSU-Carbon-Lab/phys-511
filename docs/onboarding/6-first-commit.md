@@ -166,7 +166,7 @@ here can stay as they are.
 
     ![The Repository name box outlined in red, with phys-511 typed in it](../images/onboarding/github-repo-1-name.png)
 
-2. Choose **Private**, so that your homework is not public.
+2. Choose **Private**, so that your work is not public.
 
     ![The visibility menu, set to Private, outlined in red](../images/onboarding/github-repo-2-private.png)
 
