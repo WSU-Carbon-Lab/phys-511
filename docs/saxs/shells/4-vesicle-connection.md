@@ -1,5 +1,9 @@
 # Connection to Vesicles
 
+!!! goal "Learning goal"
+    By the end of this page you will have simulated the scattering of a lipid vesicle, and you will
+    be able to estimate its radius and membrane thickness from the curve.
+
 The hollow sphere model is not just a mathematical curiosity — it is the first
 reasonable physical description of a **lipid vesicle**: a closed, spherical membrane
 that encloses an aqueous interior.
@@ -222,7 +226,7 @@ Save everything you have built:
 
 ```bash
 git add notebooks/saxs_shells.ipynb
-git commit -m "add multi-shell and hollow sphere form factor models"
+git commit -m "feat: add multi-shell and hollow sphere form factor models"
 git push
 ```
 

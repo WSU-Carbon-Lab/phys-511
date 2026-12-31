@@ -1,5 +1,11 @@
 # Plotting
 
+<p class="need required" markdown>**Required**</p>
+
+!!! goal "Learning goal"
+    By the end of this page you will have made a clear, labeled figure with several lines on it, and
+    saved it as a file. You need `p_pol` and `s_pol` from [Functions](3-functions.md).
+
 You will start with the simplest possible plot and improve it one line at a time. Keep
 working in `python-basics.ipynb`.
 
@@ -312,12 +318,15 @@ git add .
 ```
 
 ```bash
-git commit -m "Add functions and plots for polarized scattering"
+git commit -m "feat: add functions and plots for polarized scattering"
 ```
 
 ```bash
 git push
 ```
+
+`feat:` marks something new. It is an optional
+[format for commit messages](../overview/3-commit-messages.md), and any clear message works.
 
 [Need a reminder of what these do?](../onboarding/4-how-git-works.md#the-routine)
 

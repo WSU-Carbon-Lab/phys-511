@@ -1,5 +1,9 @@
 # Building the Electron Density Profile
 
+!!! goal "Learning goal"
+    By the end of this page you will have a function that draws a smooth electron density profile of
+    a lipid bilayer.
+
 The symmetric bilayer model uses three Gaussian components: one for each headgroup
 layer and one for the hydrocarbon chain region. All three sit on a background of water
 SLD.
@@ -193,7 +197,7 @@ plt.show()
 !!! tip "Git checkpoint"
     ```bash
     git add notebooks/saxs_gaussian.ipynb
-    git commit -m "add POPC bilayer_electron_density function and profile visualization"
+    git commit -m "feat: add POPC bilayer_electron_density function and profile visualization"
     ```
 
 ---

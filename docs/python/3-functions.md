@@ -1,5 +1,11 @@
 # Functions
 
+<p class="need required" markdown>**Required**</p>
+
+!!! goal "Learning goal"
+    By the end of this page you will have turned two scattering equations into functions that you
+    can use again and again.
+
 A **function** is a calculation with a name. You write the equation once, check it once,
 and then use it as often as you like.
 
@@ -244,6 +250,10 @@ An unpolarized beam is an equal mix of s and p, so its intensity is the average 
     Read it as "`theta` should be an array, and the result is an array". Python does not
     enforce this. It is for the people who read your code, and it makes a function that
     returns `1` look wrong at a glance.
+
+??? info "Use a function in another notebook"
+    Notebooks do not share functions. Put the function in a script, and any notebook can import
+    it. [File Layout and Scripts](../overview/1-layout.md#make-your-first-script) shows how.
 
 ??? info "Learn more"
     - [Functions in the official Python tutorial](https://docs.python.org/3/tutorial/controlflow.html#defining-functions)

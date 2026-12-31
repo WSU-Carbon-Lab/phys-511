@@ -263,9 +263,12 @@ def process_notebook(name: str, write: bool, live: bool) -> tuple[str, bool]:
     if not live:
         urllib.request.urlopen = offline_urlopen
     report, failed = [], False
-    with tempfile.TemporaryDirectory() as project:
+    with tempfile.TemporaryDirectory() as home:
+        # the lessons find the data folder from the home folder
+        os.environ["HOME"] = os.environ["USERPROFILE"] = home
+        project = Path(home, "phys-511")
         for folder in ("notebooks", "data"):
-            Path(project, folder).mkdir()
+            Path(project, folder).mkdir(parents=True)
         for file in DOWNLOADS.get(name, []):
             Path(project, "data", file).write_bytes((FILES / file).read_bytes())
         os.chdir(Path(project, "notebooks"))

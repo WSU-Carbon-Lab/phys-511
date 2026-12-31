@@ -1,5 +1,10 @@
 # Fitting Scattering Data
 
+!!! goal "Learning goal"
+    By the end of this page you will have recovered the size of a sphere, and the spread in sizes,
+    from noisy scattering data. You need the functions from your [Sphere Model](../sphere/index.md)
+    notebook.
+
 The machinery from the previous two pages — `curve_fit`, covariance matrix, confidence
 band, correlation matrix — applies directly to scattering data. One important
 modification is needed first: the choice of error weighting.
@@ -259,7 +264,7 @@ $-0.74$. That is a clear correlation, but the data can still separate the two.
 !!! tip "Git checkpoint"
     ```bash
     git add notebooks/saxs_fitting.ipynb
-    git commit -m "fit polydisperse sphere to fake SAXS data with log-scale weighting"
+    git commit -m "feat: fit polydisperse sphere to fake SAXS data with log-scale weighting"
     ```
 
 ---

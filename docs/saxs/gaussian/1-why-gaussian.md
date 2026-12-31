@@ -1,5 +1,9 @@
 # Why Gaussian Profiles?
 
+!!! goal "Learning goal"
+    By the end of this page you will be able to explain what the shell model leaves out of a real
+    membrane, and what a Gaussian profile adds. There is no code on this page.
+
 The three-shell model treats the lipid bilayer as three rectangular slabs —
 outer headgroup, hydrocarbon chains, inner headgroup — separated by perfectly sharp
 boundaries. When you plot this as an electron density profile, each transition is an

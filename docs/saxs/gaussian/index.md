@@ -1,5 +1,7 @@
 # Gaussian Bilayer Profiles
 
+<p class="need required" markdown>**Required** when your class reaches this chapter.</p>
+
 The shell models you built in the last section represent the bilayer as a stack of
 uniform slabs with perfectly sharp boundaries. That is a useful first approximation, but it does not
 reflect how a real membrane is structured. Lipid molecules fluctuate thermally, water
@@ -12,14 +14,15 @@ We will build the profile for a POPC bilayer, compute its scattering form factor
 numerically, compare it to the three-shell model, and then extend it to handle
 **asymmetric bilayers** where the inner and outer leaflets differ.
 
-By the end of this section you will have:
+!!! goal "Learning goals"
+    By the end of this section you will have:
 
-- A function that builds a continuous radial electron density profile for a symmetric
-  POPC bilayer
-- A numerical form factor computed from that profile via a spherical Fourier transform
-- A quantitative understanding of where the Gaussian and shell models agree and where
-  they diverge
-- An asymmetric bilayer model with independent parameters for each leaflet
+    - A function that builds a continuous radial electron density profile for a symmetric
+      POPC bilayer
+    - A numerical form factor computed from that profile via a spherical Fourier transform
+    - A quantitative understanding of where the Gaussian and shell models agree and where
+      they diverge
+    - An asymmetric bilayer model with independent parameters for each leaflet
 
 All code belongs in `notebooks/saxs_gaussian.ipynb`. Copy `plot_form_factor` and
 `multi_shell_form_factor` from your earlier notebooks into the first cell so everything

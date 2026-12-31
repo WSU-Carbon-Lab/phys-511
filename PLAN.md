@@ -1,7 +1,7 @@
 # Tutorial Plan: Simulating X-ray Scattering — A Practical Introduction
 
 > **Out of date.** This is the plan for the original SAXS tutorial. The current structure is
-> described in `design/2026-12-30-course-restructure-design.md`.
+> described in `README.md`.
 
 ## Overview
 

@@ -1,5 +1,9 @@
 # Chi-Squared and Fitting a Line
 
+!!! goal "Learning goal"
+    By the end of this page you will have fitted a line to noisy data with SciPy, and you will be
+    able to use chi-squared to judge how good the fit is.
+
 When a model has free parameters — a radius, a polydispersity, an SLD — fitting is
 the process of finding the values that make the model agree with measured data as
 closely as possible. To do this systematically we need a single number that quantifies
@@ -198,7 +202,7 @@ data.
 !!! tip "Git checkpoint"
     ```bash
     git add notebooks/saxs_fitting.ipynb
-    git commit -m "add chi-squared fitting of noisy line with scipy curve_fit"
+    git commit -m "feat: add chi-squared fitting of noisy line with scipy curve_fit"
     ```
 
 ---

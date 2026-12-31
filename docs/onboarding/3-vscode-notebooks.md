@@ -1,5 +1,12 @@
 # VS Code and Notebooks
 
+<p class="need required" markdown>**Required**</p>
+
+!!! goal "Learning goal"
+    By the end of this page you will have run Python code in a notebook, made your first plot, and
+    practiced closing your work and coming back to it. You need the `phys-511` folder from
+    [the previous page](2-create-project.md). You do not need to understand the code yet.
+
 The order of the steps on this page matters. In particular, open the folder before you do
 anything else, because VS Code looks for your packages inside the open folder.
 
@@ -272,6 +279,7 @@ You will do this at the start of every class, so practice it now.
 
 Short notebooks are easier to read and easier to fix. Notebooks do not share variables, so
 each one should run from top to bottom without help from another.
+[Organizing Your Notebooks](../overview/2-notebooks.md) has more on names, homework and labs.
 
 ## Check yourself
 

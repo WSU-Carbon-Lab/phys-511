@@ -1,5 +1,9 @@
 # Effect of Sphere Size
 
+!!! goal "Learning goal"
+    By the end of this page you will be able to estimate the radius of a sphere from its scattering
+    curve.
+
 With a working form factor function and a clean plotting routine, we can now do
 something genuinely useful: observe how the scattering curve changes as we vary the
 sphere radius, and build the intuition needed to read a scattering curve in reverse —
@@ -131,7 +135,7 @@ I_noisy = np.clip(I_noisy, 1e-10, None)  # keep values positive for log scale
 !!! tip "Git checkpoint"
     ```bash
     git add notebooks/saxs_sphere.ipynb
-    git commit -m "explore effect of sphere radius on scattering curve"
+    git commit -m "feat: explore effect of sphere radius on scattering curve"
     ```
 
 ---

@@ -1,7 +1,10 @@
 # Getting Set Up
 
-By the end of this section you will have run your first Python notebook and saved it to
-GitHub. You do not need any experience with Python, Git or the terminal.
+<p class="need required" markdown>**Required** Do every page in this section, in order. The lessons depend on it.</p>
+
+!!! goal "Learning goals"
+    By the end of this section you will have run your first Python notebook and saved it to
+    GitHub. You do not need any experience with Python, Git or the terminal.
 
 You will set up four tools. Each one has a single job:
 

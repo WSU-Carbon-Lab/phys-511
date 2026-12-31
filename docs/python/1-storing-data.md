@@ -1,8 +1,12 @@
 # Storing Data
 
-Before you can calculate anything, Python needs somewhere to keep your numbers. On this page
-you will see the kinds of data Python can store, and why scientists use NumPy to store
-measurements.
+<p class="need required" markdown>**Required**</p>
+
+!!! goal "Learning goal"
+    By the end of this page you will be able to store numbers and text in Python, and you will know
+    why scientists keep measurements in NumPy arrays. You do not need any programming experience.
+
+Before you can calculate anything, Python needs somewhere to keep your numbers.
 
 Open `phys-511` in VS Code, and open `python-basics.ipynb`, the notebook you made in the
 [quick check](index.md#quick-check-is-your-setup-ready). Check that its kernel is `.venv`.

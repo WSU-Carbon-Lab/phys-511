@@ -1,5 +1,10 @@
 # Multiple Shells
 
+!!! goal "Learning goal"
+    By the end of this page you will have one function that handles any number of shells, and you
+    will have checked it against the one you already trust. You need `core_shell_form_factor` from
+    [the previous page](1-core-shell-model.md).
+
 The core-shell model has two regions. The pattern extends naturally to any number of
 concentric shells — each with its own SLD — and the code structure mirrors the physics:
 loop over the shells, accumulate their amplitude contributions, then square.
@@ -144,7 +149,7 @@ makes the oscillation pattern less regular than for a simple solid sphere.
 !!! tip "Git checkpoint"
     ```bash
     git add notebooks/saxs_shells.ipynb
-    git commit -m "add multi_shell_form_factor for N-shell models"
+    git commit -m "feat: add multi_shell_form_factor for N-shell models"
     ```
 
 ---

@@ -1,7 +1,11 @@
 # More Ways to Plot
 
-This page has two kinds of plot that come up often in scattering: one with two y axes, and
-one drawn around a circle. You can skip it and come back when you need one.
+<p class="need required" markdown>**Required**</p>
+
+!!! goal "Learning goal"
+    By the end of this page you will be able to make two kinds of plot that come up often in
+    scattering: one with two y axes, and one drawn around a circle. You need the functions from
+    [Functions](3-functions.md).
 
 Open `python-basics.ipynb` and click **Run All**. You will use its functions here.
 

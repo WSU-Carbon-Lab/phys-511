@@ -1,31 +1,44 @@
 # Physics 511: Python for X-ray Scattering
 
-Learn to analyze X-ray scattering data with Python, starting from an empty computer. You do
-not need any programming experience.
+Learn how to analyze data in Python, with a focus on X-ray scattering applications.
 
-## Where to start
+## Chapters
 
-| If you | Start here |
-|---|---|
-| Are new to all of this | [Getting Set Up](onboarding/index.md) |
-| Have VS Code, uv and GitHub working | [Python Basics](python/index.md) |
-| Have a Git error | [Your First Commit](onboarding/6-first-commit.md), which has the common fixes |
-| Forgot the name of a function | [Quick Reference](python/reference.md) |
-| Know Python, have a working setup, and want to model scattering | [SAXS Analysis](saxs/sphere/index.md) |
-
-## The chapters
-
-1. **Onboarding and Python** takes you from installing the tools to loading, plotting,
-   cleaning and fitting data.
-2. **GIWAXS Analysis** will cover scattering from thin films. It is still being written.
+1. **Onboarding** Installing tools and setting up your environment.
+2. **Python Basics** covers the basics of Python, including data types, functions, and plotting.
+3. **GIWAXS Analysis** will cover scattering from thin films. It is still being written.
 3. **SAXS Analysis** builds models of spheres, shells and lipid bilayers, and fits them to
    data.
 
+## What is required
+
+Look for the label at the top of each page or section:
+
+<p class="need required" markdown>**Required** You need this for the lessons that follow.</p>
+
+<p class="need recommended" markdown>**Recommended** Not required, but worth your time.</p>
+
+<p class="need optional" markdown>**Optional** Useful information. You can skip it, or come back when you need it.</p>
+
 ## How the lessons work
 
-Each page introduces a few ideas, and each idea when you need it. Type the code yourself,
-run it, and look at the result before you read on. Boxes that are closed hold solutions and
-extra detail. You can skip the extra detail the first time.
+Every chapter, section and lesson has a learning goal. It says what you will be able to do when you
+finish, and it is always in a box like this one:
+
+!!! goal "Learning goals for each chapter"
+    - **Onboarding:** set up your computer, run a notebook, and save your work to GitHub.
+    - **Python Basics:** load data, plot it, clean it, and fit it.
+    - **GIWAXS Analysis:** use the peaks in an image to say how the molecules in a film are packed.
+    - **SAXS Analysis:** model the scattering of spheres, shells and lipid bilayers, and fit it to data.
+
+Read the goal before you start. Then:
+
+1. **Type the code yourself,** and run it.
+2. **Write comments** that say, in your own words, what the code does.
+3. **Work through the tasks** before you open a solution.
+
+By the end, you should have learned what the goal describes. Read it again to check. If you cannot
+do it yet, go back to that part of the page.
 
 ---
 

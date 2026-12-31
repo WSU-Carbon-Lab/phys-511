@@ -1,5 +1,10 @@
 # Plotting on a Log Scale
 
+!!! goal "Learning goal"
+    By the end of this page you will have a plotting function that you can use for every scattering
+    curve in this chapter. You need `sphere_form_factor` from
+    [the previous page](4-q-vectors-numpy.md).
+
 Scattering data spans many orders of magnitude in both $q$ and $I(q)$. Plotting on a
 linear scale hides almost everything interesting. This page shows why log-log plots
 are the standard for scattering data and walks through building a publication-ready
@@ -156,7 +161,7 @@ plt.show()
 !!! tip "Git checkpoint"
     ```bash
     git add notebooks/saxs_sphere.ipynb
-    git commit -m "add plot_form_factor log-log plotting helper"
+    git commit -m "feat: add plot_form_factor log-log plotting helper"
     ```
 
 ---

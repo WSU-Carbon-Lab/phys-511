@@ -1,5 +1,9 @@
 # Polydispersity
 
+!!! goal "Learning goal"
+    By the end of this page you will have a model for a sample of spheres with a range of sizes, and
+    you will be able to recognize that range in a scattering curve.
+
 Every model so far has assumed that all spheres in the sample are exactly the same
 size. In practice, no synthesis or self-assembly process is perfectly uniform. Real
 samples contain a **distribution** of sizes, and this distribution changes the shape
@@ -267,7 +271,7 @@ Look at the oscillations as polydispersity increases. What happens?
 !!! tip "Git checkpoint"
     ```bash
     git add notebooks/saxs_sphere.ipynb
-    git commit -m "add polydisperse_sphere with Schulz-Zimm distribution"
+    git commit -m "feat: add polydisperse_sphere with Schulz-Zimm distribution"
     ```
 
 ---

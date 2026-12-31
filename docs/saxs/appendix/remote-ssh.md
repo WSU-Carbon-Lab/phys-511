@@ -1,5 +1,11 @@
 # Remote Computing via SSH
 
+<p class="need optional" markdown>**Optional**</p>
+
+!!! goal "Learning goal"
+    By the end of this page you will be able to connect to another computer, run your code there,
+    and copy files back. You need an account on that computer.
+
 !!! note "Read this later"
     This appendix can be skipped for now. You will not need remote computing until
     later in the tutorial. Return here when your supervisor or instructor says it is

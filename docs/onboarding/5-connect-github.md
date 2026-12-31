@@ -1,5 +1,12 @@
 # Connect to GitHub
 
+<p class="need required" markdown>**Required**</p>
+
+!!! goal "Learning goal"
+    By the end of this page you will have a GitHub account, and your computer will be able to send
+    work to it. You need an email address, and Git from
+    [Install the Tools](1-install-tools.md#install-git).
+
 GitHub needs to know that your computer is allowed to change your account. You prove it
 with an **SSH key**, which you set up once on each computer you use.
 

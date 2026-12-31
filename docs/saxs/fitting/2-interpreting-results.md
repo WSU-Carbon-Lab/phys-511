@@ -1,5 +1,10 @@
 # Interpreting the Results
 
+!!! goal "Learning goal"
+    By the end of this page you will be able to say how certain each fitted value is, and whether
+    two of them depend on each other. You need the line fit from
+    [the previous page](1-chi-squared.md).
+
 `curve_fit` returns `popt` (the best-fit parameters) and `pcov` (the covariance
 matrix). The covariance matrix is the key to understanding not just *what* the best
 values are, but *how confident* you should be in them and *whether the parameters are
@@ -172,7 +177,7 @@ line fit to 30 data points — and should enclose the true line most of the time
 !!! tip "Git checkpoint"
     ```bash
     git add notebooks/saxs_fitting.ipynb
-    git commit -m "add covariance matrix, confidence band, and correlation matrix"
+    git commit -m "feat: add covariance matrix, confidence band, and correlation matrix"
     ```
 
 ---

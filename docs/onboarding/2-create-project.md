@@ -1,5 +1,12 @@
 # Create Your Project
 
+<p class="need required" markdown>**Required**</p>
+
+!!! goal "Learning goal"
+    By the end of this page you will have a project folder with Python and every package for this
+    course, and you will know what each file in it is for. You need the tools from
+    [the previous page](1-install-tools.md).
+
 A **project** is a folder that holds your code, your data, and a list of the packages your
 code needs. You will use one project, called `phys-511`, for the whole course.
 
@@ -122,8 +129,8 @@ The files are still there.
     from phys_511.scattering import my_function
     ```
 
-    uv calls this layout a
-    [package](https://docs.astral.sh/uv/concepts/projects/init/).
+    [File Layout and Scripts](../overview/1-layout.md) shows how, step by step. uv calls this
+    layout a [package](https://docs.astral.sh/uv/concepts/projects/init/).
 
 ??? info "What about a LICENSE file?"
     A license tells other people what they may do with your code. uv does not create one,

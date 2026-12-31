@@ -1,7 +1,12 @@
 # Making and Checking Data
 
-To plot an equation, you first need a list of x values to put into it. On this page you
-will make those values, calculate with them, and check that the answers make sense.
+<p class="need required" markdown>**Required**</p>
+
+!!! goal "Learning goal"
+    By the end of this page you will be able to make a range of x values, calculate with all of them
+    at once, and check that the answers make sense.
+
+To plot an equation, you first need a list of x values to put into it.
 
 Keep working in `python-basics.ipynb`. If you closed VS Code since the last page, open the
 notebook and click **Run All** first.

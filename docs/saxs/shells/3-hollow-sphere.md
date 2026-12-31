@@ -1,5 +1,10 @@
 # The Hollow Sphere
 
+!!! goal "Learning goal"
+    By the end of this page you will be able to recognize the scattering of a hollow sphere, and
+    explain where it comes from. You need `multi_shell_form_factor` from
+    [the previous page](2-multiple-shells.md).
+
 On the scattering length density page in the Sphere Model section, we asked: *what happens when the
 core SLD equals the matrix SLD?* We said the question would come back. It has.
 
@@ -157,7 +162,7 @@ the full radius (a solid sphere), the curve converges toward the solid sphere li
 !!! tip "Git checkpoint"
     ```bash
     git add notebooks/saxs_shells.ipynb
-    git commit -m "explore hollow sphere geometry and vesicle approximation"
+    git commit -m "feat: explore hollow sphere geometry and vesicle approximation"
     ```
 
 ---

@@ -3,6 +3,10 @@
 !!! warning "This chapter is being written"
     There are no lessons here yet. This page lists what is planned.
 
+!!! goal "Learning goals"
+    When this chapter is finished, you will be able to load a GIWAXS image, turn it into a curve, and
+    use its peaks to say how the molecules in a film are packed.
+
 **GIWAXS** stands for *grazing-incidence wide-angle X-ray scattering*. X-rays skim the
 surface of a thin film, and the pattern they make on a detector shows how the molecules in
 the film are packed and which way they face.

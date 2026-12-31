@@ -1,5 +1,9 @@
 # Scattering Length Density
 
+!!! goal "Learning goal"
+    By the end of this page you will be able to explain what scattering length density is, and why
+    only the contrast between a particle and its surroundings matters.
+
 Hard X-rays interact with the electrons in a material. A region that is dense with electrons
 scatters X-rays more strongly than a region that is sparse. The quantity that captures
 this is the **scattering length density** (SLD), given the symbol $\rho$ and measured
@@ -248,7 +252,7 @@ print(f"rho_imag:       {rho_imag:.3e} Å^-2")
 !!! tip "Git checkpoint"
     ```bash
     git add notebooks/saxs_sphere.ipynb
-    git commit -m "add SLD conversion utility functions"
+    git commit -m "feat: add SLD conversion utility functions"
     ```
 
 ---

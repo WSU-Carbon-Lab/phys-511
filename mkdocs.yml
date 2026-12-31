@@ -19,7 +19,8 @@ theme:
   home:
     figure: sphere  # drawn by overrides/templates/partials/sphere_figure.html
     chapters:  # what the cards say
-      Onboarding and Python: Set up your computer, save your work to GitHub, and learn to load, plot and fit data with Python.
+      Onboarding: Installing tools and setting up your environment.
+      Python Basics: Basic Python to make functions, load and analyze data, and plot results.
       GIWAXS Analysis: Scattering from thin films. This chapter is being written.
       SAXS Analysis: Model the scattering of spheres, shells and lipid bilayers, and fit it to data.
   katex_options:
@@ -68,7 +69,7 @@ extra_javascript:
 nav:
   - Home: index.md
   # Each entry at this level is a chapter: a card on the home page
-  - Onboarding and Python:
+  - Onboarding:
     - Getting Set Up:
       - Overview: onboarding/index.md
       - Install the Tools: onboarding/1-install-tools.md
@@ -77,16 +78,23 @@ nav:
       - How Git Works: onboarding/4-how-git-works.md
       - Connect to GitHub: onboarding/5-connect-github.md
       - Your First Commit: onboarding/6-first-commit.md
-    - Python Basics:
-      - Overview: python/index.md
-      - Storing Data: python/1-storing-data.md
-      - Making and Checking Data: python/2-making-data.md
-      - Functions: python/3-functions.md
-      - Plotting: python/4-plotting.md
-      - Importing Data: python/5-importing-data.md
-      - Interpolating Data: python/6-interpolating-data.md
+    - Working in Your Project (optional):
+      - Overview: overview/index.md
+      - File Layout and Scripts: overview/1-layout.md
+      - Organizing Your Notebooks: overview/2-notebooks.md
+      - Writing Commit Messages: overview/3-commit-messages.md
+      - Committing with Buttons: overview/4-source-control.md
+      - Notebook to PDF: overview/5-notebook-to-pdf.md
+  - Python Basics:
+    - Overview: python/index.md
+    - Storing Data: python/1-storing-data.md
+    - Making and Checking Data: python/2-making-data.md
+    - Functions: python/3-functions.md
+    - Plotting: python/4-plotting.md
+    - Importing Data: python/5-importing-data.md
+    - Interpolating Data: python/6-interpolating-data.md
+    - More Ways to Plot: python/7-more-plots.md
     - Working with Measurements:
-      - More Ways to Plot: python/7-more-plots.md
       - Cleaning Data: python/8-cleaning-data.md
       - Finding Peaks: python/9-finding-peaks.md
       - Fitting Data: python/10-fitting-data.md
@@ -122,6 +130,6 @@ nav:
       - Form Factor from a Profile: saxs/gaussian/3-form-factor-from-profile.md
       - Comparing to the Shell Model: saxs/gaussian/4-comparing-to-shell-model.md
       - Asymmetric Bilayer: saxs/gaussian/5-asymmetric-bilayer.md
-    - Appendix:
+    - Appendix (optional):
       - Remote Computing via SSH: saxs/appendix/remote-ssh.md
       - Exercise Solutions: saxs/appendix/exercise-solutions.md

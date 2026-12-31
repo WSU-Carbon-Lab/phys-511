@@ -1,5 +1,10 @@
 # Form Factor from a Profile
 
+!!! goal "Learning goal"
+    By the end of this page you will be able to calculate the scattering of a vesicle from its
+    density profile. You need `bilayer_electron_density` from
+    [the previous page](2-building-the-profile.md).
+
 With a continuous electron density profile in hand, the next step is to compute the
 scattering form factor. For the shell models we had a closed-form
 analytical result. The Gaussian bilayer profile does not have a simple closed form for
@@ -158,7 +163,7 @@ at high $q$ compared to a sharp-interface model.
 !!! tip "Git checkpoint"
     ```bash
     git add notebooks/saxs_gaussian.ipynb
-    git commit -m "add vesicle_form_factor_gaussian numerical Fourier transform"
+    git commit -m "feat: add vesicle_form_factor_gaussian numerical Fourier transform"
     ```
 
 ---

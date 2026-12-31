@@ -1,5 +1,10 @@
 # Comparing to the Shell Model
 
+!!! goal "Learning goal"
+    By the end of this page you will know when the simpler shell model is good enough, and when you
+    need the Gaussian one. You need `multi_shell_form_factor` from
+    [Multiple Shells](../shells/2-multiple-shells.md).
+
 You now have two ways to compute the scattering form factor of a lipid vesicle: the
 three-shell model from the Shell Models section and the Gaussian profile model from this section.
 This page puts them side by side and examines when they agree, when they diverge, and
@@ -148,7 +153,7 @@ shell model is the limit of perfectly sharp edges, $\sigma \to 0$.
 !!! tip "Git checkpoint"
     ```bash
     git add notebooks/saxs_gaussian.ipynb
-    git commit -m "compare Gaussian and shell model form factors for POPC"
+    git commit -m "feat: compare Gaussian and shell model form factors for POPC"
     ```
 
 ---

@@ -1,5 +1,7 @@
 # Quick Reference
 
+<p class="need optional" markdown>**Optional** Look things up here. There is nothing to memorize.</p>
+
 Everything from the Python pages in one place. Each name links to its official
 documentation.
 
@@ -85,6 +87,7 @@ documentation.
 
 | Write | To |
 |---|---|
+| [`Path.home() / "phys-511" / "data"`](5-importing-data.md#3-tell-python-where-it-is) | Get the full path of your `data` folder. Needs `from pathlib import Path` |
 | [`pd.read_csv(path)`](https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html) | Load a table from a file or web address |
 | [`table.head()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.head.html), [`table.tail()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.tail.html) | See the first or last rows |
 | [`table["f1"]`](https://pandas.pydata.org/docs/user_guide/indexing.html#basics) | Pick out one column |
@@ -113,7 +116,7 @@ documentation.
 |---|---|
 | `NameError: name 'x' is not defined` | The cell that makes `x` has not been run, or the name is misspelled. Try **Run All**. |
 | `ModuleNotFoundError: No module named 'numpy'` | The wrong kernel. Choose the `.venv` one. |
-| `FileNotFoundError` | The path is wrong, or the file is somewhere else |
+| `FileNotFoundError` | The path is wrong, or the file is somewhere else. [Check it](5-importing-data.md#3-tell-python-where-it-is). |
 | `IndentationError` | The spaces at the start of a line do not match the lines around it |
 | `SyntaxError` | A missing bracket, quotation mark or colon, often on the line *above* |
 | `ValueError: x and y must have same first dimension` | You are plotting two arrays of different lengths. Check both with `len`. |

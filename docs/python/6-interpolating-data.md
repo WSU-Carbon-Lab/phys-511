@@ -1,8 +1,14 @@
 # Interpolating Data
 
+<p class="need required" markdown>**Required**</p>
+
+!!! goal "Learning goal"
+    By the end of this page you will have combined the form factors of three elements into those of
+    a compound, strontium titanate (SrTiO₃). You need `load_form_factors` from
+    [Importing Data](5-importing-data.md).
+
 You can now load the form factors of any element. Most real samples are compounds, so you
-need to add elements together. On this page you will do that for strontium titanate,
-SrTiO₃.
+need to add elements together.
 
 Keep working in `form-factors.ipynb`.
 
@@ -214,11 +220,14 @@ srtio3.head(3)
 
 Then write it to a file with
 [`to_csv`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_csv.html).
-`index=False` leaves out the row numbers:
+`index=False` leaves out the row numbers. `data_folder` is the full path of your `data` folder, from
+[Importing Data](5-importing-data.md#3-tell-python-where-it-is):
 
 ```python
-srtio3.to_csv("../data/srtio3.csv", index=False)
+srtio3.to_csv(data_folder / "srtio3.csv", index=False)
 ```
+
+Open `data` in the left panel of VS Code. `srtio3.csv` is there, next to the tables you downloaded.
 
 ## Try it yourself
 
@@ -294,7 +303,7 @@ git add .
 ```
 
 ```bash
-git commit -m "Add form factors for SrTiO3"
+git commit -m "feat: add form factors for SrTiO3"
 ```
 
 ```bash

@@ -1,7 +1,15 @@
 # How Git Works
 
-You do not run any commands on this page. It gives you the picture first, so that the
-commands on the next two pages make sense.
+<p class="need required" markdown>**Required**</p>
+
+!!! goal "Learning goal"
+    By the end of this page you will be able to say what Git and GitHub do, and what the four
+    commands you will use all semester are for.
+
+!!! warning "Do not run any Git commands on this page"
+    **Just read.** This page is background, so that you know how Git works before you use it. You
+    will connect to GitHub on the next page, and then we will walk through an example commit
+    together, one command at a time.
 
 ## Why use it?
 

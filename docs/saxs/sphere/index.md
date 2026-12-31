@@ -1,17 +1,20 @@
 # Sphere Model
 
+<p class="need required" markdown>**Required** when your class reaches this chapter.</p>
+
 With your environment set up and version control in place, it is time to start on the
 science. This section introduces X-ray scattering from first principles and builds a
 complete computational model of scattering from a sphere — the simplest non-trivial
 geometry and the foundation for the sections that follow.
 
-By the end of this section you will have:
+!!! goal "Learning goals"
+    By the end of this section you will have:
 
-- An understanding of what SAXS measures and how the scattering vector $q$ is defined
-- A working Python function that computes the form factor $P(q, R)$ for a solid sphere
-- A reusable log-log plotting routine for scattering data
-- Physical intuition for how sphere size is encoded in the scattering curve
-- A polydisperse model that accounts for a distribution of sphere sizes
+    - An understanding of what SAXS measures and how the scattering vector $q$ is defined
+    - A working Python function that computes the form factor $P(q, R)$ for a solid sphere
+    - A reusable log-log plotting routine for scattering data
+    - Physical intuition for how sphere size is encoded in the scattering curve
+    - A polydisperse model that accounts for a distribution of sphere sizes
 
 All of this code lives in a single Jupyter notebook — `notebooks/saxs_sphere.ipynb` —
 that you will build incrementally as you work through the pages.

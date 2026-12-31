@@ -1,5 +1,11 @@
 # Importing Data
 
+<p class="need required" markdown>**Required**</p>
+
+!!! goal "Learning goal"
+    By the end of this page you will be able to load a data file from your computer, and download
+    the atomic form factors of any element with one line of code.
+
 So far you have made your own numbers. Now you will load real ones: first from a file on
 your computer, then straight from a website.
 
@@ -29,20 +35,150 @@ Berkeley Lab publishes tables of both for every element from hydrogen to uranium
 
 ## Load a file from your computer
 
+### 1. Download it
+
 Download the table for gold: **[au.nff from CXRO](https://henke.lbl.gov/optical_constants/sf/au.nff)**.
 If your browser shows the numbers instead of saving them, right-click the page and choose
-**Save As**. Move the file into your project's `data` folder, and check that it is still
-called `au.nff`.
+**Save As**.
 
 !!! tip "If the CXRO website is down"
     Use our copies: [au.nff](../files/au.nff), [sr.nff](../files/sr.nff),
     [ti.nff](../files/ti.nff) and [o.nff](../files/o.nff). Put them in `data`, and all the
     code on this page and the next will work without CXRO.
 
-To load it, tell pandas where it is:
+### 2. Put it in your `data` folder
+
+Data files go in `data`, the folder you made when you
+[created your project](../onboarding/2-create-project.md#add-folders-for-your-work).
+
+<div class="photo-steps" markdown>
+
+1. Drag `au.nff` from your **Downloads** folder onto `data` in the left panel of VS Code.
+
+    ![The file au.nff being dragged from a Downloads window onto the data folder in the left panel of VS Code](../images/python/python-data-1-drag.png)
+
+2. Click `data` to open it, if it is closed. Check that `au.nff` is inside.
+
+    ![The left panel of VS Code with the data folder open and au.nff inside it](../images/python/python-data-2-in-folder.png)
+
+</div>
+
+Your project should now look like this:
+
+```text
+phys-511/
+├── data/
+│   └── au.nff                the file you just downloaded
+└── notebooks/
+    ├── form-factors.ipynb    the notebook you are in
+    └── ...
+```
+
+??? failure "I do not have a `data` folder"
+    Right-click in the empty white space in the left pannel under `pyproject.toml`, choose **New Folder**, and call it `data`. It
+    should be next to `notebooks`, not inside it.
+
+??? failure "My file is called `au.nff.txt`"
+    Some browsers add `.txt`. Right-click the file in VS Code, choose **Rename**, and change it to
+    `au.nff`.
+
+### 3. Tell Python where it is
+
+The address of a file on your computer is its **path**. A **full path** starts at the top of your
+computer and names every folder on the way down:
+
+=== "Windows"
+
+    ```text
+    C:\Users\your-name\phys-511\data\au.nff
+    ```
+
+=== "macOS"
+
+    ```text
+    /Users/your-name/phys-511/data/au.nff
+    ```
+
+=== "Linux"
+
+    ```text
+    /home/your-name/phys-511/data/au.nff
+    ```
+
+The first part is different for everyone, so let Python fill it in.
+[`Path.home()`](https://docs.python.org/3/library/pathlib.html#pathlib.Path.home) is your home
+folder, and each `/` goes one folder deeper:
 
 ```python
-gold = pd.read_csv("../data/au.nff")
+from pathlib import Path
+
+data_folder = Path.home() / "phys-511" / "data"
+```
+
+Print it. You should see the full path of your own `data` folder:
+
+<!-- no-check -->
+```python
+print(data_folder)
+```
+
+```text
+/Users/your-name/phys-511/data
+```
+
+Now add the name of the file, and ask Python whether it is there:
+
+```python
+gold_file = data_folder / "au.nff"
+print(gold_file.exists())
+```
+
+```text
+True
+```
+
+`True` means that Python can find your file. Do this check whenever you load something new.
+
+??? failure "I got `False`"
+    Python looked in that folder and the file was not there. In VS Code, right-click `au.nff` and
+    choose **Copy Path**. Paste it into a text cell, and compare it with what this prints:
+
+    <!-- no-check -->
+    ```python
+    print(gold_file)
+    ```
+
+    - **The end is different:** the file has another name or is in another folder. Go back to
+      step 2.
+    - **The beginning is different:** your project is not in your home folder. Right-click the
+      `data` folder, choose **Copy Path**, and paste it between the quotation marks here. Keep the
+      `r`, because Windows paths need it:
+
+    <!-- no-check -->
+    ```python
+    data_folder = Path(r"paste the path here")
+    ```
+
+    Then run the check again.
+
+??? info "The short way: `../data/au.nff`"
+    You will also see paths that start from the folder your notebook is in. These are called
+    **relative paths**:
+
+    ```python
+    gold = pd.read_csv("../data/au.nff")
+    ```
+
+    `..` means "go up one folder". From `notebooks`, that is `phys-511`, and then `data/au.nff` goes
+    down into `data`. It is shorter, and it still works if you move or share the whole project. It
+    stops working if you move the notebook to a different folder. Both ways are fine.
+
+### 4. Load it
+
+Give the path to pandas:
+
+```python
+gold = pd.read_csv(gold_file)
 gold.head(3)
 ```
 
@@ -52,14 +188,12 @@ gold.head(3)
 | 1 | 10.1617\t-9999.\t1.81425\t |
 | 2 | 10.3261\t-9999.\t1.89553\t |
 
-`"../data/au.nff"` is a **path**. Your notebook is in `notebooks`, so `..` goes up to
-`phys-511`, and `data/au.nff` goes down into `data`.
 [`head(3)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.head.html) shows
 the first 3 rows.
 
 ??? failure "I got `FileNotFoundError`"
-    Python looked and the file was not there. Check that the file is in `data`, and that the
-    name matches exactly. Browsers sometimes save it as `au.nff.txt`.
+    The path does not lead to a file. Go back to [step 3](#3-tell-python-where-it-is) and run the
+    check.
 
 ### Look before you go on
 
@@ -71,7 +205,7 @@ Use `sep` to tell it what **separates** the columns. `r"\s+"` means "any amount 
 space":
 
 ```python hl_lines="1"
-gold = pd.read_csv("../data/au.nff", sep=r"\s+")
+gold = pd.read_csv(gold_file, sep=r"\s+")
 gold.head(3)
 ```
 
@@ -90,7 +224,7 @@ leave it in, it will ruin your plots and your math. Tell pandas that it means *n
 available*:
 
 ```python hl_lines="1"
-gold = pd.read_csv("../data/au.nff", sep=r"\s+", na_values=[-9999])
+gold = pd.read_csv(gold_file, sep=r"\s+", na_values=[-9999])
 gold.head(3)
 ```
 
@@ -208,14 +342,11 @@ This function downloads the table every time you run it. That is slow, it is imp
 the website, and it fails when you are offline. It is better to download once and keep the
 file.
 
-You need two new tools. A
-[`Path`](https://docs.python.org/3/library/pathlib.html) can tell you whether a file
-exists, and
+You already know how to ask whether a file exists. You need one new tool:
 [`urlretrieve`](https://docs.python.org/3/library/urllib.request.html#urllib.request.urlretrieve)
 saves a web page to a file:
 
 ```python
-from pathlib import Path
 from urllib.request import urlretrieve
 ```
 
@@ -226,7 +357,7 @@ it.*
 ```python hl_lines="3 4 5 6 7"
 def load_form_factors(element):
     """Table of f1 and f2 against energy in eV. element is a symbol, like "au"."""
-    path = Path(f"../data/{element}.nff")
+    path = data_folder / f"{element}.nff"
     if not path.exists():
         url = f"https://henke.lbl.gov/optical_constants/sf/{element}.nff"
         urlretrieve(url, path)

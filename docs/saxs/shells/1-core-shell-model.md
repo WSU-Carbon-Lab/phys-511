@@ -1,5 +1,9 @@
 # Core-Shell Sphere
 
+!!! goal "Learning goal"
+    By the end of this page you will have a function for the scattering of a sphere with one shell
+    around it, and you will know why amplitudes are added before squaring.
+
 A **core-shell sphere** consists of a solid core with one SLD surrounded by a
 concentric shell with a different SLD, all embedded in a matrix. This is a direct
 extension of the solid sphere model — the key change is in how the amplitude is
@@ -199,7 +203,7 @@ into the problem — features from both $R_c$ and $R_s$ are present in the curve
 !!! tip "Git checkpoint"
     ```bash
     git add notebooks/saxs_shells.ipynb
-    git commit -m "add sphere_amplitude and core_shell_form_factor functions"
+    git commit -m "feat: add sphere_amplitude and core_shell_form_factor functions"
     ```
 
 ---

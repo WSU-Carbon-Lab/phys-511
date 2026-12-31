@@ -1,5 +1,8 @@
 # Commit Checkpoint
 
+!!! goal "Learning goal"
+    By the end of this page your sphere notebook will be saved on GitHub.
+
 You have built a complete working model: a $q$ array, a normalized sphere form factor,
 a reusable plotting function, and a polydisperse extension. This is a natural
 checkpoint — save your work before moving on.
@@ -17,7 +20,7 @@ commit it:
 
 ```bash
 git add notebooks/saxs_sphere.ipynb
-git commit -m "add sphere form factor and polydispersity model"
+git commit -m "feat: add sphere form factor and polydispersity model"
 git push
 ```
 
@@ -25,9 +28,9 @@ git push
     If you built your notebook incrementally and want to commit at finer granularity,
     here are specific messages that describe each logical piece:
 
-    - `"add sphere form factor function"` — after writing `sphere_form_factor`
-    - `"add log-log plotting function"` — after writing `plot_form_factor`
-    - `"add polydisperse sphere model"` — after writing `polydisperse_sphere`
+    - `"feat: add sphere form factor function"` — after writing `sphere_form_factor`
+    - `"feat: add log-log plotting function"` — after writing `plot_form_factor`
+    - `"feat: add polydisperse sphere model"` — after writing `polydisperse_sphere`
 
     Any of these is better than a vague message like `"update notebook"`.
 
@@ -45,7 +48,7 @@ Then commit the updated `.gitignore`:
 
 ```bash
 git add .gitignore
-git commit -m "add jupyter checkpoint folder to gitignore"
+git commit -m "chore: add jupyter checkpoint folder to gitignore"
 git push
 ```
 

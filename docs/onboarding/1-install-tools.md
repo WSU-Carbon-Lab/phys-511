@@ -1,7 +1,12 @@
 # Install the Tools
 
-You need three programs: VS Code, Git and uv. You do not need to install Python yourself.
-uv does that for you on the next page.
+<p class="need required" markdown>**Required**</p>
+
+!!! goal "Learning goal"
+    By the end of this page you will have VS Code, Git and uv installed, and you will have typed
+    your first commands in a terminal. You need a computer you can install programs on.
+
+You do not need to install Python yourself. uv does that for you on the next page.
 
 ## Install VS Code
 

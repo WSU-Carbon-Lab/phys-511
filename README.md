@@ -19,6 +19,8 @@ The pages are [Markdown](https://www.markdownguide.org/cheat-sheet/) files in `d
     - [Links](#links)
     - [Images](#images)
     - [Screenshot steps](#screenshot-steps)
+    - [Required, recommended and optional](#required-recommended-and-optional)
+    - [Learning goals](#learning-goals)
     - [Style](#style)
 - [Add a page](#add-a-page)
 - [Rename or move a page](#rename-or-move-a-page)
@@ -60,9 +62,10 @@ phys-511/
 ├── docs/
 │   ├── index.md          # home page
 │   ├── onboarding/       # chapter 1: getting set up
-│   ├── python/           # chapter 1: Python lessons, quick reference
-│   ├── giwaxs/           # chapter 2: outline only
-│   ├── saxs/             # chapter 3: one folder per section
+│   ├── overview/         # chapter 1: working in your project
+│   ├── python/           # chapter 2: Python lessons, quick reference
+│   ├── giwaxs/           # chapter 3: outline only
+│   ├── saxs/             # chapter 4: one folder per section
 │   ├── images/
 │   │   ├── onboarding/   # screenshots
 │   │   └── output/       # figures made by the lesson code, do not edit
@@ -70,7 +73,6 @@ phys-511/
 │   ├── stylesheets/      # extra.css
 │   └── javascripts/      # katex.js, for equations
 ├── scripts/              # check_code_blocks.py, runs the lesson code
-├── design/               # why the site is organized this way
 └── .github/workflows/    # docs.yml, publishes the site
 ```
 
@@ -178,8 +180,34 @@ four spaces before each image.
 
 For wide screenshots, use `class="photo-steps one-column"`.
 
+### Required, recommended and optional
+
+Put one of these under the title of a page or section. A page without a label follows the label of
+its section. Add `(optional)` to the name of an optional section in `nav:`.
+
+```markdown
+<p class="need required" markdown>**Required** Do these in order.</p>
+
+<p class="need recommended" markdown>**Recommended** Not required, but worth your time.</p>
+
+<p class="need optional" markdown>**Optional** Useful information. Nothing here is required.</p>
+```
+
+### Learning goals
+
+Every lesson and section overview has one, under the label. Say what the reader will be able to do,
+then what they need first. On an overview, use the title `"Learning goals"` and write "this section".
+The chapter goals are on the home page, in `docs/index.md`.
+
+```markdown
+!!! goal "Learning goal"
+    By the end of this page you will be able to load a data file. You need the notebook from
+    [the previous page](4-plotting.md).
+```
+
 ### Style
 
+- Open each page with a [learning goal](#learning-goals).
 - Introduce one idea per step, where the reader needs it.
 - Start a figure as one line of code and add to it. Highlight new lines with `hl_lines`.
 - Do not put `$` or `>` in front of commands. Students copy them.

@@ -1,5 +1,9 @@
 # The Sphere Form Factor
 
+!!! goal "Learning goal"
+    By the end of this page you will be able to read the sphere form factor equation and say what it
+    predicts at small and large $q$. There is no code on this page.
+
 The **form factor** $P(q, R)$ is the function that describes the shape of the
 scattering curve for a given particle geometry. For a solid, homogeneous sphere of
 radius $R$, the form factor is:

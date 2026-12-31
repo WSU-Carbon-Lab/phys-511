@@ -1,5 +1,9 @@
 # Asymmetric Bilayer
 
+!!! goal "Learning goal"
+    By the end of this page you will have a model of a membrane whose two sides are different, and
+    you will know where that difference shows up in the scattering.
+
 The symmetric Gaussian model assumes both leaflets of the bilayer are structurally
 identical — same headgroup width, same amplitude. For many purposes this is a
 reasonable first approximation, but real vesicle membranes break this symmetry in ways
@@ -232,7 +236,7 @@ information to resolve.
 !!! tip "Git checkpoint"
     ```bash
     git add notebooks/saxs_gaussian.ipynb
-    git commit -m "add asymmetric Gaussian bilayer model for POPC"
+    git commit -m "feat: add asymmetric Gaussian bilayer model for POPC"
     ```
 
 ---

@@ -1,5 +1,11 @@
 # Fitting Data
 
+<p class="need required" markdown>**Required**</p>
+
+!!! goal "Learning goal"
+    By the end of this page you will have fitted a line and a peak to data, and you will be able to
+    say how certain the results are. You need to know how to write a [function](3-functions.md).
+
 **Fitting** means finding the numbers that make an equation match your data. If the equation
 is a line, those numbers are the slope and the intercept. If it is a peak, they are its
 position, height and width.
@@ -301,7 +307,7 @@ git add .
 ```
 
 ```bash
-git commit -m "Add notebooks for cleaning, peaks and fitting"
+git commit -m "feat: add notebooks for cleaning, peaks and fitting"
 ```
 
 ```bash

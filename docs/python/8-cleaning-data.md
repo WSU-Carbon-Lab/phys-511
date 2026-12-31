@@ -1,7 +1,13 @@
 # Cleaning Data
 
-Real measurements have noise, gaps and values that make no sense. On this page you will make
-a small table with those problems, so you know what the right answer is, and then clean it.
+<p class="need required" markdown>**Required**</p>
+
+!!! goal "Learning goal"
+    By the end of this page you will be able to find bad values in a table, decide what to do about
+    them, and add uncertainties to your data. You need to know how to [make a plot](4-plotting.md).
+
+Real measurements have noise, gaps and values that make no sense. You will
+make a small table with those problems, so you know what the right answer is, and then clean it.
 
 Create a new notebook called `cleaning-data.ipynb`:
 

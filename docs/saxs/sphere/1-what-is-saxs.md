@@ -1,5 +1,9 @@
 # What is SAXS?
 
+!!! goal "Learning goal"
+    By the end of this page you will be able to describe what a SAXS experiment measures, and what
+    the scattering vector $q$ tells you about size. There is no code on this page.
+
 **Small-angle X-ray scattering** (SAXS) is a technique for measuring the structure of
 materials at length scales between roughly 1 and 100 nanometers — the scale of proteins,
 lipid vesicles, nanoparticles, and polymer chains. Rather than imaging a structure

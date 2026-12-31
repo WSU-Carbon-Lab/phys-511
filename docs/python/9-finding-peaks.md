@@ -1,8 +1,13 @@
 # Finding Peaks
 
+<p class="need required" markdown>**Required**</p>
+
+!!! goal "Learning goal"
+    By the end of this page you will be able to find the peaks in noisy data and measure their
+    areas. You need to know how to [make a plot](4-plotting.md).
+
 The position of a peak tells you a spacing, and its area tells you how much of something
-there is. On this page you will find peaks, first in clean data and then in noisy data, and
-measure their areas.
+there is. You will start with clean data, and then add noise.
 
 Create a new notebook called `finding-peaks.ipynb`:
 

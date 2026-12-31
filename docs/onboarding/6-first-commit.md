@@ -1,7 +1,15 @@
 # Your First Commit
 
-Now you will save your project to GitHub. You are doing this before any real work so that
-connection problems show up today, and not when you are in a hurry.
+<p class="need required" markdown>**Required**</p>
+
+!!! goal "Learning goal"
+    By the end of this page your project will be on GitHub, and you will have practiced the steps
+    for saving your work. You need the notebook you made in
+    [VS Code and Notebooks](3-vscode-notebooks.md), and a working
+    [connection to GitHub](5-connect-github.md#6-test-it).
+
+You are doing this before any real work so that connection problems show up today, and not when
+you are in a hurry.
 
 **Errors are normal here.** Under each step there are closed notes with the errors that people
 meet at that point. If your message matches one, open it and follow the fix. None of the fixes
@@ -330,8 +338,8 @@ that looks right, or the end of a class. Several small commits are better than o
 
 ??? info "Can I do this with buttons?"
     Yes. The **Source Control** panel in VS Code has buttons for the same steps. Learn the
-    commands first, because the error messages and the help you find online use them.
-    [Source control in VS Code](https://code.visualstudio.com/docs/sourcecontrol/overview).
+    commands first, because the error messages and the help you find online use them. Then see
+    [Committing with Buttons](../overview/4-source-control.md).
 
 ## If something goes wrong later
 
@@ -413,4 +421,5 @@ cover more situations.
 
 You now have a working setup and a backed-up project.
 
-**What's next:** [Python Basics](../python/index.md)
+**What's next:** [Python Basics](../python/index.md). If you want tips on organizing your files and
+notebooks first, see [Working in Your Project](../overview/index.md), which is optional.

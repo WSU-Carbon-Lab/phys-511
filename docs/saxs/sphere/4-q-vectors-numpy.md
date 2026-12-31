@@ -1,5 +1,10 @@
 # q-Vectors in NumPy
 
+!!! goal "Learning goal"
+    By the end of this page you will have a Python function that calculates the form factor of a
+    sphere. You need to know how to [write a function](../../python/3-functions.md) and
+    [make an array](../../python/2-making-data.md).
+
 It is time to open your notebook and start writing code. Create a new notebook called
 `notebooks/saxs_sphere.ipynb` in your `phys-511` project. Add a markdown cell
 at the top:
@@ -133,7 +138,7 @@ large $q$ is many orders of magnitude smaller. If so, the function is working co
 !!! tip "Git checkpoint"
     ```bash
     git add notebooks/saxs_sphere.ipynb
-    git commit -m "add q-vector array and sphere_form_factor function"
+    git commit -m "feat: add q-vector array and sphere_form_factor function"
     ```
 
 ---

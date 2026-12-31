@@ -1,5 +1,10 @@
 # Python Basics
 
+!!! goal "Learning goals"
+    By the end of this section you will be able to load data, plot it, clean it, and
+    fit it. You do not need any programming experience, but you do need the project from
+    [Getting Set Up](../onboarding/index.md).
+
 You will learn Python by using it on real scattering problems. Each page adds a few new
 ideas, and each idea is something you need for the next step.
 
@@ -38,6 +43,8 @@ Keep the new notebook. You will use it in the first lesson.
 
 ## Start here
 
+<p class="need required" markdown>**Required** Do these in order.</p>
+
 | Page | You will be able to |
 |---|---|
 | [Storing Data](1-storing-data.md) | Keep numbers and text in Python, and choose between a list and an array |
@@ -46,14 +53,17 @@ Keep the new notebook. You will use it in the first lesson.
 | [Plotting](4-plotting.md) | Make a clear, labeled figure |
 | [Importing Data](5-importing-data.md) | Load a file, and download atomic form factors |
 | [Interpolating Data](6-interpolating-data.md) | Combine tables measured at different points |
+| [More Ways to Plot](7-more-plots.md) | Use two y axes, and draw polar plots |
 
 ## Working with measurements
 
-Come to these when you have data of your own. Each one has its own notebook.
+<p class="need required" markdown>**Required** Do these in order, after the pages above.</p>
+
+Your first homework gives you data to work with, and these pages show you what to do with it.
+Each page has its own notebook.
 
 | Page | You will be able to |
 |---|---|
-| [More Ways to Plot](7-more-plots.md) | Use two y axes, and draw polar plots |
 | [Cleaning Data](8-cleaning-data.md) | Deal with bad and missing values, and add uncertainties |
 | [Finding Peaks](9-finding-peaks.md) | Locate peaks in noisy data, and measure their areas |
 | [Fitting Data](10-fitting-data.md) | Find the numbers that make an equation match your data |
