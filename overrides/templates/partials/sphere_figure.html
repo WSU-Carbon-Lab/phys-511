@@ -1,13 +1,10 @@
 {# Replaces the figure of the theme: scattering of particles (SAXS) and of a thin film
    (GIWAXS). Computed by docs/javascripts/scattering.js, drawn by docs/javascripts/home-figure.js #}
 {% macro choices(name, title, options) %}
-<div class="row">
-    <span class="name" id="{{ name }}-name">{{ title }}</span>
-    <div class="choices" role="radiogroup" aria-labelledby="{{ name }}-name">
-        {% for value, label in options %}
-        <label><input type="radio" name="{{ name }}" value="{{ value }}"{% if loop.first %} checked{% endif %}><span>{{ label }}</span></label>
-        {% endfor %}
-    </div>
+<div class="choices" role="radiogroup" aria-label="{{ title }}">
+    {% for value, label in options %}
+    <label><input type="radio" name="{{ name }}" value="{{ value }}"{% if loop.first %} checked{% endif %}><span>{{ label }}</span></label>
+    {% endfor %}
 </div>
 {% endmacro %}
 {% macro slider(id, title, min, max, step, value) %}
@@ -19,27 +16,23 @@
 {% endmacro %}
 <figure id="home-figure">
     <div class="figure-tabs" role="tablist" aria-label="Kind of scattering">
-        <button type="button" role="tab" id="saxs-tab" aria-controls="saxs-panel" aria-selected="true">SAXS <small>shape and size</small></button>
-        <button type="button" role="tab" id="giwaxs-tab" aria-controls="giwaxs-panel" aria-selected="false" tabindex="-1">GIWAXS <small>packing in a film</small></button>
+        <button type="button" role="tab" id="saxs-tab" aria-controls="saxs-panel" aria-selected="true">SAXS</button>
+        <button type="button" role="tab" id="giwaxs-tab" aria-controls="giwaxs-panel" aria-selected="false" tabindex="-1">GIWAXS</button>
     </div>
 
     <div id="saxs-panel" role="tabpanel" aria-labelledby="saxs-tab">
-        <svg role="group" aria-label="Scattering intensity against the scattering vector q, on log-log axes, with a drawing of the particles"></svg>
+        <svg role="group" aria-label="Scattering intensity against the scattering vector q, on log-log axes, with a drawing of the particle"></svg>
         <div class="controls">
             {{ choices("shape", "Shape", [("sphere", "Sphere"), ("cylinder", "Cylinder"), ("disk", "Disk")]) }}
-            {{ choices("factor", "Show", [("form", "Form factor"), ("structure", "Structure factor"), ("both", "Both")]) }}
             {{ slider("saxs-radius", "Radius", 20, 150, 1, 50) }}
             {{ slider("saxs-length", "Length", 100, 600, 5, 400) }}
-            {{ slider("saxs-neighbors", "Crowding", 0, 45, 1, 30) }}
         </div>
         <p class="message"></p>
         <details>
             <summary>What is simplified</summary>
-            <p>One particle alone gives 1 at q = 0. The radii are spread by 6 %, and there is no
-            background or blur from the instrument. Spheres repel like hard balls
-            (Percus-Yevick). Cylinders sit in bundles of 7 and disks in stacks of 7, which point
-            in every direction and are far from each other. Their structure factor is the
-            intensity of the group, for each particle, divided by the form factor.</p>
+            <p>This is one particle by itself, pointing in every direction, with nothing around it.
+            The curve is 1 at q = 0. The radii are spread by 6 %, and there is no background or
+            blur from the instrument.</p>
         </details>
     </div>
 
@@ -49,28 +42,21 @@
             <svg role="group" aria-label="Molecules packed on a substrate, and the GIWAXS pattern they make"></svg>
         </div>
         <div class="controls">
-            {{ choices("packing", "Packing", [("stacked", "Stacked"), ("slipped", "Slipped"), ("bricks", "Bricks"), ("herringbone", "Herringbone")]) }}
-            <div class="row">
-                <span class="name" id="facing-name">Facing</span>
-                <div class="pair">
-                    <div class="choices" role="radiogroup" aria-labelledby="facing-name">
-                        <label><input type="radio" name="facing" value="edge" checked><span>Edge-on</span></label>
-                        <label><input type="radio" name="facing" value="face"><span>Face-on</span></label>
-                    </div>
-                    <label class="check"><input type="checkbox" id="giwaxs-wedge" checked> Missing wedge</label>
-                </div>
+            <div class="pair">
+                {{ choices("packing", "Packing", [("stacked", "Stacked"), ("slipped", "Slipped"), ("bricks", "Bricks"), ("herringbone", "Herringbone")]) }}
+                {{ choices("facing", "Facing", [("edge", "Edge-on"), ("face", "Face-on")]) }}
             </div>
             {{ slider("giwaxs-tilt", "Misalignment", 2, 61, 1, 8) }}
-            {{ slider("giwaxs-size", "Crystal size", 30, 300, 5, 100) }}
         </div>
         <p class="message"></p>
         <details>
             <summary>What is simplified</summary>
             <p>The molecules are flat rectangles seen from one end, and only peaks from the packing
             you see are drawn: none come from the direction into the page. The crystals point every
-            way in the plane of the film, as in most spin-coated films. The color is on a log scale
-            over three decades. Refraction and absorption at the grazing angle, the amorphous
-            halo and the substrate are left out. The missing wedge is for 10 keV X-rays.</p>
+            way in the plane of the film, as in most spin-coated films, and are 100 Å wide. The color
+            is on a log scale over three decades. Refraction and absorption at the grazing angle, the amorphous
+            halo and the substrate are left out. The empty wedge is where 10 keV X-rays cannot reach
+            at this angle.</p>
         </details>
     </div>
 </figure>

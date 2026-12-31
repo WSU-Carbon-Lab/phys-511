@@ -126,100 +126,57 @@
 		const message = panel.querySelector(".message");
 		const radius = byId("saxs-radius");
 		const length = byId("saxs-length");
-		const neighbors = byId("saxs-neighbors");
 
 		const Q = [0.004, 0.5]; // inverse angstrom
+		const DECADES = 6;
 		const MARGIN = { top: 10, right: 6, bottom: 44, left: 42 };
 
 		// [min, max, step, value] of the sliders. `extent` is the half-width of the
-		// drawing in angstroms, for one particle and then with its neighbors.
+		// drawing in angstroms.
 		const SHAPES = {
 			sphere: {
 				radius: [20, 150, 1, 50],
-				neighbors: [0, 45, 1, 30],
-				extent: [150, 330],
-				slope: -4,
+				extent: 150,
+				message: "Drag it: a bigger sphere moves the curve to smaller q.",
 			},
 			cylinder: {
 				radius: [10, 60, 1, 20],
 				length: [100, 600, 5, 400],
-				neighbors: [5, 80, 1, 15],
-				extent: [290, 330],
+				extent: 290,
 				slope: -1,
+				message: "A long cylinder falls as 1/q between its length and its radius.",
 			},
 			disk: {
 				radius: [60, 250, 1, 150],
 				length: [15, 60, 1, 20],
-				neighbors: [5, 60, 1, 25],
-				extent: [270, 400],
+				extent: 270,
 				slope: -2,
-			},
-		};
-		const MESSAGES = {
-			sphere: {
-				form: "Drag the radius: a bigger sphere moves the curve to smaller q.",
-				structure:
-					"Crowded spheres keep an even distance, so a peak grows. With no neighbors, S is 1.",
-				both: "This is what you measure: the shape times the arrangement.",
-			},
-			cylinder: {
-				form: "A long cylinder falls as 1/q between its length and its radius.",
-				structure:
-					"Cylinders side by side in a bundle: widen the gap and the peaks move to smaller q.",
-				both: "The bundle shows up on the slope that belongs to one cylinder.",
-			},
-			disk: {
-				form: "A thin disk falls as 1/q² between its radius and its thickness.",
-				structure:
-					"Disks piled up give evenly spaced peaks, at multiples of 2π over the repeat.",
-				both: "The stack puts its peaks on top of the curve of one disk.",
+				message: "A thin disk falls as 1/q² between its radius and its thickness.",
 			},
 		};
 
 		let shape = "sphere";
-		let factor = "form";
 		let plot;
 		let cursor = null; // chosen position along the x axis, from 0 to 1
 
 		const qAt = (t) => Q[0] * (Q[1] / Q[0]) ** t;
-		const compute = (q) => {
-			const r = radius.valueAsNumber;
-			const near = neighbors.valueAsNumber;
-			return shape === "sphere"
-				? S.sphere(q, { radius: r, phi: near / 100 })
-				: S.cylinder(q, {
-						radius: r,
-						length: length.valueAsNumber,
-						gap: factor === "form" ? null : near,
-						stacked: shape === "disk",
-					});
+		const intensity = (q) => {
+			const size = { radius: radius.valueAsNumber, length: length.valueAsNumber };
+			return shape === "sphere" ? S.sphere(q, size) : S.cylinder(q, size);
 		};
-		const pick = ({ alone, together }, what) =>
-			({ form: alone, structure: together / alone, both: together })[what];
 
 		const layout = () => {
-			const width = svg.clientWidth;
-			const height = svg.clientHeight;
-			const right = width - MARGIN.right;
-			const bottom = height - MARGIN.bottom;
-			// powers of ten at the top and at the bottom
-			const [high, low] = { form: [0, -6], structure: [2, -2], both: [2, -6] }[
-				factor
-			];
+			const right = svg.clientWidth - MARGIN.right;
+			const bottom = svg.clientHeight - MARGIN.bottom;
 			const x = (q) =>
 				MARGIN.left +
 				(Math.log(q / Q[0]) / Math.log(Q[1] / Q[0])) * (right - MARGIN.left);
 			const y = (i) =>
-				MARGIN.top +
-				((high - Math.log10(i)) / (high - low)) * (bottom - MARGIN.top);
+				MARGIN.top + (-Math.log10(i) / DECADES) * (bottom - MARGIN.top);
 
-			const focused = svg.contains(document.activeElement);
 			svg.replaceChildren();
-			for (let d = high; d >= low; d--) {
-				if (factor !== "structure" && d % 2 !== 0) {
-					continue;
-				}
-				const at = y(10 ** d);
+			for (let d = 0; d <= DECADES; d += 2) {
+				const at = y(10 ** -d);
 				draw(svg, "line", {
 					class: "grid",
 					x1: MARGIN.left,
@@ -231,7 +188,7 @@
 					svg,
 					"text",
 					{ x: MARGIN.left - 8, y: at + 4, "text-anchor": "end" },
-					d >= 0 ? `${10 ** d}` : `10^${d}`,
+					d === 0 ? "1" : `10^-${d}`,
 				);
 			}
 			for (const q of [0.01, 0.1]) {
@@ -264,28 +221,8 @@
 			);
 
 			// the drawing is in the corner that the curve leaves empty
-			const atRight = factor === "structure";
-			const half =
-				Math.min(right - MARGIN.left, bottom - MARGIN.top) *
-				(atRight && width < 440 ? 0.19 : 0.27);
-			const fade = draw(draw(svg, "defs"), "radialGradient", {
-				id: "saxs-fade",
-			});
-			draw(fade, "stop", { offset: "0.7", "stop-color": "white" });
-			draw(fade, "stop", { offset: "1", "stop-color": "black" });
-			const mask = draw(fade.parentElement, "mask", {
-				id: "saxs-mask",
-				maskUnits: "userSpaceOnUse",
-				x: -half,
-				y: -half,
-				width: 2 * half,
-				height: 2 * half,
-			});
-			draw(mask, "circle", { r: half, fill: "url(#saxs-fade)" });
-			const center = [
-				atRight ? right - half - 8 : MARGIN.left + half + 14,
-				bottom - half - 26,
-			];
+			const half = Math.min(right - MARGIN.left, bottom - MARGIN.top) * 0.27;
+			const center = [MARGIN.left + half + 14, bottom - half - 14];
 			plot = {
 				x,
 				y,
@@ -293,16 +230,10 @@
 				right,
 				bottom,
 				scene: draw(svg, "g", { transform: `translate(${center})` }),
-				scale: draw(svg, "g", {
-					transform: `translate(${atRight ? right - 8 : MARGIN.left + 14},${bottom - 12})`,
-				}),
-				atRight,
-				form: draw(svg, "path"),
-				structure: draw(svg, "path"),
-				both: draw(svg, "path"),
 				guide: draw(svg, "line", { class: "guide" }),
-				power: draw(svg, "text", { "text-anchor": "middle" }),
+				power: draw(svg, "text", { "text-anchor": "end" }),
 				rule: draw(svg, "line", { class: "rule", y2: bottom }),
+				curve: draw(svg, "path", { class: "curve" }),
 				dot: draw(svg, "circle", {
 					class: "dot",
 					r: 5,
@@ -324,7 +255,6 @@
 					"text-anchor": "end",
 				}),
 			};
-			plot.dot.classList.toggle("arrangement", factor === "structure");
 			onArrows(plot.dot, (dx, dy) => {
 				cursor = clamp((cursor ?? plot.shown) + (dx + dy) / 100, 0, 1);
 				update();
@@ -333,170 +263,47 @@
 				cursor = null;
 				refresh();
 			});
-			if (focused) {
-				plot.dot.focus({ preventScroll: true });
-			}
-		};
-
-		// A cylinder whose axis goes up, seen a little from above, around (x, y)
-		const drawCylinder = (parent, className, x, y, r, half, view) => {
-			const g = draw(parent, "g", { class: className });
-			const flat = r * view;
-			draw(g, "path", {
-				d: `M${x - r},${y - half}V${y + half}A${r},${flat} 0 0 0 ${x + r},${y + half}V${y - half}`,
-			});
-			draw(g, "ellipse", { cx: x, cy: y - half, rx: r, ry: flat });
-			return g;
 		};
 
 		const drawScene = () => {
-			const { scene, half, scale } = plot;
-			const alone = factor === "form";
-			const r = radius.valueAsNumber;
-			const l = length.valueAsNumber;
-			const near = neighbors.valueAsNumber;
-			const unit = half / SHAPES[shape].extent[alone ? 0 : 1];
-			const particle = "particle";
-			const other = "particle neighbor";
+			const { scene, half } = plot;
+			const unit = half / SHAPES[shape].extent;
+			const r = radius.valueAsNumber * unit;
 			scene.replaceChildren();
-			scene.removeAttribute("mask");
-			const group = draw(scene, "g");
-			let edge; // from the center to the end of the radius
-
+			const g = draw(scene, "g", { class: "particle" });
+			let top = 0;
 			if (shape === "sphere") {
-				if (!alone && near > 0) {
-					scene.setAttribute("mask", "url(#saxs-mask)");
-					// about the distance between neighbors at this concentration
-					const apart = 2 * r * Math.max(1.02, (0.64 / (near / 100)) ** (1 / 3));
-					for (let i = -9; i <= 9; i++) {
-						for (let j = -9; j <= 9; j++) {
-							// uneven, but the same at each frame
-							const shake = 0.5 * (apart - 2 * r);
-							const [dx, dy] = [
-								(i + j / 2) * apart + shake * Math.sin(12.9 * i + 78.2 * j),
-								j * apart * 0.866 + shake * Math.sin(39.3 * i + 11.1 * j),
-							];
-							if ((i || j) && Math.hypot(dx, dy) * unit < half + r * unit) {
-								draw(group, "circle", {
-									class: other,
-									cx: dx * unit,
-									cy: dy * unit,
-									r: r * unit,
-								});
-							}
-						}
-					}
-				}
-				draw(group, "circle", { class: particle, r: r * unit });
-				edge = [0, 0, r * unit, 0];
-			} else if (shape === "cylinder") {
-				const view = 0.38;
-				group.setAttribute("transform", "rotate(52)");
-				const top = (-l / 2) * unit;
-				const spots = [[0, 0]];
-				if (!alone) {
-					for (let i = 0; i < 6; i++) {
-						const angle = (i * TAU) / 6;
-						const d = 2 * r + near;
-						spots.push([d * Math.cos(angle), d * Math.sin(angle)]);
-					}
-				}
-				spots.sort((m, n) => m[1] - n[1]);
-				for (const [dx, dy] of spots) {
-					drawCylinder(
-						group,
-						dx || dy ? other : particle,
-						dx * unit,
-						dy * view * unit,
-						r * unit,
-						(l / 2) * unit,
-						view,
-					);
-				}
-				edge = [0, top, r * unit, top];
+				draw(g, "circle", { r });
 			} else {
-				const view = 0.3;
-				const repeat = (l + near) * unit;
-				const reach = alone ? 0 : (S.NEIGHBORS - 1) / 2;
-				for (let i = -reach; i <= reach; i++) {
-					drawCylinder(
-						group,
-						i ? other : particle,
-						0,
-						-i * repeat,
-						r * unit,
-						(l / 2) * unit,
-						view,
-					);
+				// its axis goes up, seen a little from above; a cylinder leans
+				top = (-length.valueAsNumber * unit) / 2;
+				const flat = r * (shape === "disk" ? 0.3 : 0.38);
+				if (shape === "cylinder") {
+					g.setAttribute("transform", "rotate(52)");
 				}
-				const top = (-l / 2) * unit;
-				edge = alone ? [0, top, r * unit, top] : null;
+				draw(g, "path", {
+					d: `M${-r},${top}V${-top}A${r},${flat} 0 0 0 ${r},${-top}V${top}`,
+				});
+				draw(g, "ellipse", { cy: top, rx: r, ry: flat });
 			}
-			if (edge) {
-				const [x1, y1, x2, y2] = edge;
-				draw(group, "line", { class: "radius", x1, y1, x2, y2 });
-			}
-
-			scale.replaceChildren();
-			const bar = 100 * unit;
-			const from = plot.atRight ? -bar : 0;
-			draw(scale, "path", { class: "axis", d: `M${from},-3v6m0,-3h${bar}m0,-3v6` });
-			draw(
-				scale,
-				"text",
-				{
-					x: plot.atRight ? from - 7 : bar + 7,
-					y: 4,
-					"text-anchor": plot.atRight ? "end" : "start",
-				},
-				"100 Å",
-			);
+			draw(g, "line", { x1: 0, y1: top, x2: r, y2: top });
 		};
 
 		// what the dot shows until the reader moves it
-		const landmark = (samples, values) => {
-			const turn = (from, sign) => {
-				for (let i = Math.max(from, 1); i < values.length - 1; i++) {
-					if (
-						sign * (values[i] - values[i - 1]) > 0 &&
-						sign * (values[i] - values[i + 1]) >= 0
-					) {
-						return i;
-					}
-				}
-				return -1;
-			};
-			if (factor === "form") {
-				if (shape === "disk") {
-					const l = length.valueAsNumber;
-					return {
-						at: Math.log(TAU / l / Q[0]) / Math.log(Q[1] / Q[0]),
-						text: "minimum at 2π / thickness",
-					};
-				}
-				const i = turn(0, -1);
-				return i < 0 ? null : { at: samples[i].t, text: "first minimum" };
+		const landmark = (samples) => {
+			if (shape === "disk") {
+				return {
+					at: Math.log(TAU / length.valueAsNumber / Q[0]) / Math.log(Q[1] / Q[0]),
+					text: "minimum at 2π / thickness",
+				};
 			}
-			let i = -1;
-			if (shape === "sphere") {
-				if (neighbors.valueAsNumber > 0) {
-					const s = samples.map((p) => p.together / p.alone);
-					i = s.indexOf(Math.max(...s));
-				}
-			} else {
-				// the first peak after the rise at small q, where a group of 7
-				// scatters as one big particle
-				const s = samples.map((p) => p.together / p.alone);
-				i = s.findIndex(
-					(v, n) => n > 2 && v > s[n - 1] && v >= (s[n + 1] ?? v) && v > 1,
-				);
-			}
-			return i < 0
-				? null
-				: {
-						at: samples[i].t,
-						text: `peak of S, 2π / q = ${(TAU / samples[i].q).toFixed(0)} Å`,
-					};
+			const i = samples.findIndex(
+				({ value }, n) =>
+					n > 0 &&
+					value < samples[n - 1].value &&
+					value < samples[n + 1]?.value,
+			);
+			return i < 0 ? null : { at: samples[i].t, text: "first minimum" };
 		};
 
 		const update = () => {
@@ -506,68 +313,47 @@
 			const { x, y, bottom } = plot;
 			const count = shape === "sphere" ? 420 : 240;
 			const samples = Array.from({ length: count + 1 }, (_, i) => {
-				const t = i / count;
-				const q = qAt(t);
-				return { t, q, ...compute(q) };
+				const q = qAt(i / count);
+				return { t: i / count, q, value: intensity(q) };
 			});
-			const visible = {
-				form: ["form"],
-				structure: ["structure"],
-				both: ["form", "structure", "both"],
-			}[factor];
-			for (const what of ["form", "structure", "both"]) {
-				const el = plot[what];
-				el.setAttribute(
-					"class",
-					`curve ${what}${what === factor ? " main" : ""}`,
-				);
-				const points = [];
-				for (const sample of visible.includes(what) ? samples : []) {
-					const at = y(pick(sample, what));
-					points.push([x(sample.q), clamp(at, 0, bottom)]);
-					if (at > bottom) {
-						break;
-					}
+			const points = [];
+			for (const { q, value } of samples) {
+				const at = y(value);
+				points.push([x(q), Math.min(at, bottom)]);
+				if (at > bottom) {
+					break;
 				}
-				el.setAttribute("d", points.length ? path(points) : "");
 			}
+			plot.curve.setAttribute("d", path(points));
 
 			// the slope between the two sizes of the particle
 			const r = radius.valueAsNumber;
 			const l = length.valueAsNumber;
 			const { slope } = SHAPES[shape];
-			const [q1, q2] = {
-				sphere: [4 / r, 0.4],
-				cylinder: [4 / l, 1 / r],
-				disk: [2.5 / r, 1.5 / l],
-			}[shape];
-			const drawn = factor === "form" && q2 / q1 > 1.8;
+			const [q1, q2] = shape === "disk" ? [2.5 / r, 1.5 / l] : [4 / l, 1 / r];
+			const drawn = slope && q2 / q1 > 1.8;
 			plot.guide.style.display = plot.power.style.display = drawn ? "" : "none";
 			if (drawn) {
 				const middle = Math.sqrt(q1 * q2);
-				const near =
-					shape === "sphere" ? 9 / (middle * r) ** 4 : compute(middle).alone;
-				const line = (q) => 2.2 * near * (q / middle) ** slope;
+				const near = 0.4 * intensity(middle); // just below the curve
+				const line = (q) => near * (q / middle) ** slope;
 				set(plot.guide, { x1: x(q1), y1: y(line(q1)), x2: x(q2), y2: y(line(q2)) });
-				set(plot.power, { x: x(middle) + 16, y: y(line(middle)) - 8 });
+				set(plot.power, { x: x(middle) - 12, y: y(near) + 16 });
 				write(plot.power, `q^${slope}`);
 			}
 
-			const mark = landmark(
-				samples,
-				samples.map((p) => pick(p, factor)),
-			);
+			const mark = landmark(samples);
 			const t = clamp(cursor ?? mark?.at ?? 0.5, 0, 1);
 			plot.shown = t;
 			const q = qAt(t);
-			const value = pick(compute(q), factor);
-			const at = clamp(y(value), 0, bottom);
+			const value = intensity(q);
+			const at = Math.min(y(value), bottom);
 			set(plot.rule, { x1: x(q), x2: x(q), y1: at });
 			set(plot.dot, {
 				cx: x(q),
 				cy: at,
 				"aria-valuenow": q.toFixed(3),
-				"aria-valuetext": `q ${q.toFixed(3)} per angstrom, ${value.toPrecision(2)}`,
+				"aria-valuetext": `q ${q.toFixed(3)} per angstrom, intensity ${value.toPrecision(2)}`,
 			});
 			write(plot.title, `q = ${q.toFixed(3)} Å^-1`);
 			const exponent = Math.floor(Math.log10(value));
@@ -575,18 +361,14 @@
 				exponent < -1
 					? `${(value / 10 ** exponent).toFixed(1)} × 10^${exponent}`
 					: value.toFixed(2);
-			const name = { form: "P", structure: "S", both: "P × S" }[factor];
 			write(
 				plot.detail,
-				cursor === null && mark ? mark.text : `${name} = ${number}`,
+				cursor === null && mark ? mark.text : `intensity ${number}`,
 			);
 
 			drawScene();
 			showSlider(radius, `${r} Å`);
 			showSlider(length, `${l} Å`);
-			const near = neighbors.valueAsNumber;
-			showSlider(neighbors, shape === "sphere" ? `${near} %` : `${near} Å`);
-			message.textContent = MESSAGES[shape][factor];
 		};
 		const refresh = onFrame(update);
 
@@ -595,36 +377,25 @@
 			for (const [slider, range] of [
 				[radius, ranges.radius],
 				[length, ranges.length],
-				[neighbors, ranges.neighbors],
 			]) {
 				if (range) {
 					[slider.min, slider.max, slider.step, slider.value] = range;
 				}
 			}
+			byId("saxs-length-row").hidden = !ranges.length;
 			panel.querySelector('label[for="saxs-length"]').textContent =
 				shape === "disk" ? "Thickness" : "Length";
-			panel.querySelector('label[for="saxs-neighbors"]').textContent =
-				shape === "sphere" ? "Volume filled" : "Gap between";
-		};
-		const change = () => {
-			byId("saxs-length-row").hidden = shape === "sphere";
-			byId("saxs-neighbors-row").hidden = factor === "form";
-			layout();
-			update();
+			message.textContent = ranges.message;
 		};
 
 		onChoice("shape", () => {
 			if (shape !== chosen("shape")) {
 				shape = chosen("shape");
 				setUp();
-				change();
+				update();
 			}
 		});
-		onChoice("factor", () => {
-			factor = chosen("factor");
-			change();
-		});
-		for (const slider of [radius, length, neighbors]) {
+		for (const slider of [radius, length]) {
 			slider.addEventListener("input", refresh);
 		}
 		svg.addEventListener("pointermove", (event) => {
@@ -637,13 +408,13 @@
 			refresh();
 		});
 
-		// the browser may have kept the choices of the last visit
+		// the browser may have kept the choice of the last visit
 		shape = chosen("shape");
-		factor = chosen("factor");
 		setUp();
 		new ResizeObserver(() => {
 			if (svg.clientWidth) {
-				change();
+				layout();
+				update();
 			}
 		}).observe(svg);
 	};
@@ -656,12 +427,12 @@
 		const canvas = panel.querySelector("canvas");
 		const message = panel.querySelector(".message");
 		const tilt = byId("giwaxs-tilt");
-		const size = byId("giwaxs-size");
-		const wedge = byId("giwaxs-wedge");
 
 		const WAVEVECTOR = 5.068; // of 10 keV X-rays, inverse angstrom
 		const RANGE = { left: -0.45, right: 2.15, top: 2.3 }; // inverse angstrom
 		const DECADES = 3;
+		const FILM = { width: 30, height: 32 }; // the piece that is drawn, angstroms
+		const CRYSTAL_SIZE = 100; // angstroms
 		const LIMITS = {
 			a: [3.4, 11],
 			b: [5.5, 20],
@@ -680,7 +451,8 @@
 		};
 
 		let crystal = preset("stacked");
-		let selected = null; // [h, k]
+		let selected = null; // [h, k] of the peak that the reader points at
+		let held = null; // handle in use
 		let view; // positions on the page
 		let parts; // elements that move
 		let peaks = [];
@@ -691,17 +463,13 @@
 			const width = svg.clientWidth;
 			const height = svg.clientHeight;
 			const wide = width >= 440;
-			const film = wide
-				? { x: 0, y: 0, width: width * 0.45, height: height - 24 }
-				: { x: 0, y: 0, width, height: height * 0.46 };
-			const left = wide ? film.width + 46 : 34;
-			const room = {
-				width: width - left - 6,
-				height: height - (wide ? 0 : film.height + 26) - 48 - 44,
-			};
+			const filmWidth = wide ? width * 0.31 : Math.min(width * 0.7, 230);
+			const scale = filmWidth / FILM.width;
+			const left = wide ? filmWidth + 70 : 34;
+			const above = wide ? 0 : FILM.height * scale + 30;
 			const unit = Math.min(
-				room.width / (RANGE.right - RANGE.left),
-				room.height / RANGE.top,
+				(width - left - 6) / (RANGE.right - RANGE.left),
+				(height - above - 88) / RANGE.top,
 			);
 			const box = {
 				x: left,
@@ -710,46 +478,42 @@
 			};
 			box.y = height - 44 - box.height;
 			view = {
-				film,
 				box,
 				unit,
-				scale: Math.min(film.width / 30, (film.height - 12) / 32),
-				ground: film.y + film.height - 10,
+				scale,
+				left: wide ? 0 : (width - filmWidth) / 2,
+				// the film stands level with the detector
+				ground: wide ? box.y + box.height : FILM.height * scale,
 				x: (qr) => box.x + (qr - RANGE.left) * unit,
 				y: (qz) => box.y + box.height - qz * unit,
 			};
 
 			svg.replaceChildren();
-			const defs = draw(svg, "defs");
-			const clip = draw(defs, "clipPath", { id: "giwaxs-film" });
+			const clip = draw(draw(svg, "defs"), "clipPath", { id: "giwaxs-film" });
 			draw(clip, "rect", {
-				x: film.x,
-				y: film.y,
-				width: film.width,
-				height: view.ground - film.y,
+				x: view.left,
+				y: view.ground - FILM.height * scale,
+				width: filmWidth,
+				height: FILM.height * scale,
 			});
 
 			// the film on its substrate
-			const inFilm = draw(svg, "g", { "clip-path": "url(#giwaxs-film)" });
 			parts = {
-				molecules: draw(inFilm, "g"),
-				planes: draw(inFilm, "path", { class: "planes" }),
-				cell: draw(inFilm, "path", { class: "cell" }),
+				molecules: draw(svg, "g"),
+				planes: draw(svg, "path", {
+					class: "planes",
+					"clip-path": "url(#giwaxs-film)",
+				}),
+				cell: draw(svg, "path", { class: "cell" }),
 			};
-			draw(svg, "rect", {
+			draw(svg, "line", {
 				class: "substrate",
-				x: film.x,
-				y: view.ground,
-				width: film.width,
-				height: 7,
-				rx: 1,
+				x1: view.left,
+				x2: view.left + filmWidth,
+				y1: view.ground + 1,
+				y2: view.ground + 1,
 			});
-			draw(
-				svg,
-				"text",
-				{ x: film.x, y: view.ground + 23 },
-				"Film on its substrate",
-			);
+			parts.caption = draw(svg, "text", { x: view.left, y: view.ground + 19 });
 
 			// the detector
 			draw(svg, "rect", { class: "frame", ...box });
@@ -800,15 +564,15 @@
 				},
 				"Out of plane q (Å^-1)",
 			);
-			const detector = draw(svg, "rect", { class: "detector", ...box });
-			parts.dots = draw(svg, "g");
-			parts.mark = draw(svg, "circle", {
-				class: "mark",
-				r: 7,
+			parts.mark = draw(svg, "circle", { class: "mark", r: 7 });
+			const detector = draw(svg, "rect", {
+				class: "detector",
+				...box,
 				tabindex: 0,
 				role: "slider",
-				"aria-label": "Peak",
+				"aria-label": "Peaks of the pattern",
 			});
+			parts.detector = detector;
 			parts.title = draw(svg, "text", {
 				class: "value",
 				x: box.x + box.width,
@@ -825,7 +589,8 @@
 				detector.addEventListener(type, (event) => {
 					const frame = svg.getBoundingClientRect();
 					const [px, py] = [event.clientX - frame.left, event.clientY - frame.top];
-					let best = 45;
+					let best = 40;
+					selected = null;
 					for (const p of shownPeaks()) {
 						const d = Math.hypot(view.x(p.at[0]) - px, view.y(p.at[1]) - py);
 						if (d < best) {
@@ -836,7 +601,26 @@
 					refresh();
 				});
 			}
-			onArrows(parts.mark, (dx, dy) => {
+			// a finger leaves when it lifts, and the peak stays
+			detector.addEventListener("pointerleave", (event) => {
+				if (event.pointerType === "mouse") {
+					selected = null;
+					refresh();
+				}
+			});
+			detector.addEventListener("blur", () => {
+				selected = null;
+				refresh();
+			});
+			detector.addEventListener("focus", () => {
+				if (!selected && detector.matches(":focus-visible")) {
+					const list = shownPeaks();
+					const best = list.reduce((m, n) => (n.f2 > m.f2 ? n : m), list[0]);
+					selected = best && [best.h, best.k];
+					refresh();
+				}
+			});
+			onArrows(detector, (dx, dy) => {
 				const list = shownPeaks().sort((m, n) => m.q - n.q);
 				const now = list.findIndex(isSelected);
 				const next = list[clamp(now + Math.sign(dx + dy), 0, list.length - 1)];
@@ -859,10 +643,18 @@
 					role: "slider",
 					"aria-label": label,
 				});
-				draw(g, "circle", { class: "room", r: 16 });
-				draw(g, "circle", { class: "grip", r: 4.5 });
-				if (name !== "tilt") {
-					draw(g, "text", { x: 9, y: -8 }, name);
+				draw(g, "circle", { class: "room", r: wide ? 12 : 16 });
+				draw(g, "circle", { class: "grip", r: 4 });
+				for (const [type, value] of [
+					["pointerenter", name],
+					["focus", name],
+					["pointerleave", null],
+					["blur", null],
+				]) {
+					g.addEventListener(type, () => {
+						held = value ?? (offset || g === document.activeElement ? name : null);
+						refresh();
+					});
 				}
 				let offset = null;
 				const point = (event) => {
@@ -923,21 +715,19 @@
 
 		// the corner of the cell, in angstroms from the lower left of the film
 		const corner = () => {
-			const { film, scale } = view;
-			const across = film.width / scale;
-			return crystal.faceOn ? [across * 0.24, 13] : [across * 0.4, 8.2];
+			return crystal.faceOn ? [7.2, 13] : [12, 8.2];
 		};
 		const toPage = ([u, v]) => {
 			const [x, y] = crystal.faceOn ? [v, u] : [u, v];
 			const [x0, y0] = corner();
 			return [
-				view.film.x + (x0 + x) * view.scale,
+				view.left + (x0 + x) * view.scale,
 				view.ground - (y0 + y) * view.scale,
 			];
 		};
 		const fromPage = ([px, py]) => {
 			const [x0, y0] = corner();
-			const x = (px - view.film.x) / view.scale - x0;
+			const x = (px - view.left) / view.scale - x0;
 			const y = (view.ground - py) / view.scale - y0;
 			return crystal.faceOn ? [y, x] : [x, y];
 		};
@@ -1003,7 +793,7 @@
 		// ---- the film
 
 		const drawFilm = () => {
-			const { film, scale, ground } = view;
+			const { scale } = view;
 			const { a, b } = S.cellVectors(crystal);
 			const base = S.molecules(crystal);
 			const shape = {
@@ -1014,32 +804,38 @@
 				rx: 0.45 * scale,
 			};
 			parts.molecules.replaceChildren();
+			// whole molecules, so that the piece of film has clean edges
+			const inside = (at, angle) => {
+				const [s, c] = [Math.abs(Math.sin(angle)), Math.abs(Math.cos(angle))];
+				const across = (crystal.width * s + crystal.thickness * c) / 2;
+				const up = (crystal.width * c + crystal.thickness * s) / 2;
+				const [x, y] = [
+					(at[0] - view.left) / scale,
+					(view.ground - at[1]) / scale,
+				];
+				return (
+					x >= across &&
+					x <= FILM.width - across &&
+					y >= up &&
+					y <= FILM.height - up
+				);
+			};
 			for (let i = -14; i <= 14; i++) {
 				for (let j = -9; j <= 9; j++) {
+					const own = i === 0 && j === 0;
 					for (const m of base) {
-						const [x, y] = toPage([
+						const at = toPage([
 							m.at[0] + i * a[0] + j * b[0],
 							m.at[1] + i * a[1] + j * b[1],
 						]);
 						const angle = crystal.faceOn ? Math.PI / 2 - m.tilt : m.tilt;
-						const rise =
-							(Math.abs(Math.cos(angle)) * shape.height +
-								Math.abs(Math.sin(angle)) * shape.width) /
-							2;
-						const reach = shape.height;
-						if (
-							y + rise > ground + 1 ||
-							y < film.y - reach ||
-							x < film.x - reach ||
-							x > film.x + film.width + reach
-						) {
-							continue;
+						if (own || inside(at, angle)) {
+							draw(parts.molecules, "rect", {
+								...shape,
+								class: own ? "molecule own" : "molecule",
+								transform: `translate(${at.map((v) => v.toFixed(2))}) rotate(${(angle / RADIANS).toFixed(2)})`,
+							});
 						}
-						draw(parts.molecules, "rect", {
-							...shape,
-							class: i || j ? "molecule" : "molecule own",
-							transform: `translate(${x.toFixed(2)},${y.toFixed(2)}) rotate(${(angle / RADIANS).toFixed(2)})`,
-						});
 					}
 				}
 			}
@@ -1073,7 +869,14 @@
 					"aria-valuetext": text,
 				});
 			}
-			return { angle, lean };
+			write(
+				parts.caption,
+				{
+					a: `a = ${crystal.a.toFixed(1)} Å`,
+					b: `b = ${crystal.b.toFixed(1)} Å, ${angle}° from a`,
+					tilt: `tilt = ${lean}°`,
+				}[held] ?? "Film on its substrate",
+			);
 		};
 
 		const drawPlanes = (peak) => {
@@ -1087,7 +890,7 @@
 			const [x0, y0] = toPage([0, 0]);
 			const n = [qx / q, -qz / q];
 			const d = (TAU / q) * view.scale;
-			const reach = view.film.width + view.film.height;
+			const reach = (FILM.width + FILM.height) * view.scale;
 			let lines = "";
 			for (let i = -60; i <= 60; i++) {
 				const [x, y] = [x0 + i * d * n[0], y0 + i * d * n[1]];
@@ -1145,7 +948,7 @@
 			const powder = spread > 60;
 			const intensity = S.pattern(peaks, {
 				kappa: powder ? 0 : 1 / (spread * RADIANS) ** 2,
-				size: size.valueAsNumber,
+				size: CRYSTAL_SIZE,
 			});
 			const values = new Float32Array(columns * rows);
 			let highest = 0;
@@ -1164,25 +967,24 @@
 			const image = context.createImageData(columns, rows);
 			for (let row = 0; row < rows; row++) {
 				const qz = RANGE.top * (1 - (row + 0.5) / rows);
-				const edge = wedge.checked ? S.wedge(qz, WAVEVECTOR) : -1;
+				const edge = S.wedge(qz, WAVEVECTOR);
 				for (let column = 0; column < columns; column++) {
 					const at = row * columns + column;
 					const qr =
 						RANGE.left +
 						((column + 0.5) / columns) * (RANGE.right - RANGE.left);
-					if (Math.abs(qr) < edge) {
-						continue; // the page shows through
-					}
+					// the page shows through the wedge, whose edge is smooth
+					const pixel = (RANGE.right - RANGE.left) / columns;
+					const reached = clamp((Math.abs(qr) - edge) / pixel + 0.5, 0, 1);
 					const t = 1 + Math.log10(values[at] / highest) / DECADES;
 					const color = ramp[Math.round(clamp(t || 0, 0, 1) * 255)];
 					for (let n = 0; n < 4; n++) {
-						image.data[4 * at + n] = color[n];
+						image.data[4 * at + n] = color[n] * (n === 3 ? reached : 1);
 					}
 				}
 			}
 			context.putImageData(image, 0, 0);
 			showSlider(tilt, powder ? "Powder" : `± ${spread}°`);
-			showSlider(size, `${size.valueAsNumber} Å`);
 		};
 
 		// ---- everything
@@ -1193,30 +995,14 @@
 			}
 			peaks = S.reflections(crystal, 3.3);
 			const list = shownPeaks();
-			let peak = list.find(isSelected);
-			if (!peak) {
-				// the strongest one that is not only between the layers
-				const strength = (p) => (p.h ? p.f2 : 0);
-				peak = list.reduce(
-					(best, p) => (!best || strength(p) > strength(best) ? p : best),
-					null,
-				);
-				selected = peak && [peak.h, peak.k];
-			}
-			const { angle, lean } = drawFilm();
+			const peak = list.find(isSelected);
+			drawFilm();
 			drawPlanes(peak);
 			drawPattern();
 
-			parts.dots.replaceChildren();
-			for (const p of list) {
-				draw(parts.dots, "circle", {
-					class: "spot",
-					cx: view.x(p.at[0]),
-					cy: view.y(p.at[1]),
-					r: 2.5,
-				});
+			for (const part of [parts.mark, parts.title, parts.detail]) {
+				part.style.display = peak ? "" : "none";
 			}
-			parts.mark.style.display = peak ? "" : "none";
 			if (peak) {
 				const d = TAU / peak.q;
 				const lift = Math.atan2(peak.at[1], peak.at[0]) / RADIANS;
@@ -1228,6 +1014,8 @@
 				set(parts.mark, {
 					cx: view.x(peak.at[0]),
 					cy: view.y(peak.at[1]),
+				});
+				set(parts.detector, {
 					"aria-valuemin": 1,
 					"aria-valuemax": list.length,
 					"aria-valuenow": position + 1,
@@ -1240,10 +1028,9 @@
 				write(parts.detail, `q = ${peak.q.toFixed(2)} Å^-1, ${where}`);
 			}
 
-			const cell = `a ${crystal.a.toFixed(1)} Å, b ${crystal.b.toFixed(1)} Å, angle ${angle}°, tilt ${lean}°.`;
 			message.textContent = S.overlaps(crystal)
-				? `${cell} These molecules overlap: give them more room.`
-				: `${cell} Drag the blue handles, or point at a peak to see its planes.`;
+				? "These molecules overlap: give them more room."
+				: "Drag a blue handle to change the packing, or point at a peak.";
 		};
 		const refresh = onFrame(update);
 
@@ -1282,9 +1069,7 @@
 			crystal.faceOn = chosen("facing") === "face";
 			refresh();
 		});
-		for (const input of [tilt, size, wedge]) {
-			input.addEventListener("input", refresh);
-		}
+		tilt.addEventListener("input", refresh);
 
 		crystal = { ...preset(chosen("packing")), faceOn: chosen("facing") === "face" };
 		makeRamp();

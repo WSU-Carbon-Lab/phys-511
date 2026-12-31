@@ -8,28 +8,22 @@ globalThis.Scattering = (() => {
 
 	const sinc = (x) => (Math.abs(x) < 1e-4 ? 1 - (x * x) / 6 : Math.sin(x) / x);
 
-	// Bessel functions J0 and J1: power series, then Hankel's expansion
-	const bessel = (n) => (value) => {
-		const x = Math.abs(value);
-		const sign = n === 1 && value < 0 ? -1 : 1;
+	// Bessel function J1, for x >= 0: power series, then Hankel's expansion
+	const j1 = (x) => {
 		if (x < 12) {
-			let term = n === 1 ? x / 2 : 1;
+			let term = x / 2;
 			let sum = term;
-			for (let k = 1; k < 40; k++) {
-				term *= (-x * x) / 4 / (k * (k + n));
+			for (let k = 1; k < 40 && Math.abs(term) > 1e-17; k++) {
+				term *= (-x * x) / 4 / (k * (k + 1));
 				sum += term;
-				if (Math.abs(term) < 1e-17) {
-					break;
-				}
 			}
-			return sign * sum;
+			return sum;
 		}
-		const mu = 4 * n * n;
 		let term = 1;
 		let p = 1;
 		let q = 0;
 		for (let k = 1; k <= 8; k++) {
-			term *= (mu - (2 * k - 1) ** 2) / (k * 8 * x);
+			term *= (4 - (2 * k - 1) ** 2) / (k * 8 * x);
 			const s = [1, 1, -1, -1][k % 4];
 			if (k % 2 === 1) {
 				q += s * term;
@@ -37,15 +31,12 @@ globalThis.Scattering = (() => {
 				p += s * term;
 			}
 		}
-		const phase = x - (n * Math.PI) / 2 - Math.PI / 4;
+		const phase = x - (3 * Math.PI) / 4;
 		return (
-			sign *
 			Math.sqrt(2 / (Math.PI * x)) *
 			(p * Math.cos(phase) - q * Math.sin(phase))
 		);
 	};
-	const j0 = bessel(0);
-	const j1 = bessel(1);
 
 	// modified Bessel function: exp(-x) I0(x), for x >= 0
 	const i0e = (x) => {
@@ -82,9 +73,6 @@ globalThis.Scattering = (() => {
 
 	// ------------------------------------------------- small angles: particles
 
-	const NEIGHBORS = 7; // rods in a bundle, disks in a stack
-	const DISORDER = 0.06; // spread of the distance between them, relative
-
 	// Radii spread by 6 %, which rounds off the minima as in a real sample. A
 	// particle scatters as its volume squared: radius^6 for a sphere, radius^4
 	// for a cylinder of a given length.
@@ -106,90 +94,24 @@ globalThis.Scattering = (() => {
 			? 1 - (x * x) / 5
 			: ((3 * (Math.sin(x) - x * Math.cos(x))) / x ** 3) ** 2;
 
-	// Hard spheres that fill a fraction `phi` of the volume, in the
-	// Percus-Yevick approximation. x = 2qR.
-	const hardSphereS = (x, phi) => {
-		if (phi === 0) {
-			return 1;
-		}
-		const a = (1 + 2 * phi) ** 2 / (1 - phi) ** 4;
-		const b = (-6 * phi * (1 + phi / 2) ** 2) / (1 - phi) ** 4;
-		const c = (phi * a) / 2;
-		if (x < 0.05) {
-			return 1 / (1 + 24 * phi * (a / 3 + b / 4 + c / 6));
-		}
-		const [s, k] = [Math.sin(x), Math.cos(x)];
-		const g =
-			(a * (s - x * k)) / x ** 2 +
-			(b * (2 * x * s + (2 - x * x) * k - 2)) / x ** 3 +
-			(c *
-				(-(x ** 4) * k +
-					4 * ((3 * x * x - 6) * k + (x ** 3 - 6 * x) * s + 6))) /
-				x ** 5;
-		return 1 / (1 + (24 * phi * g) / x);
-	};
-
-	const sphere = (q, { radius, phi = 0 }) => {
-		let alone = 0;
-		let together = 0;
-		for (const { size, weight } of SPHERES) {
-			const x = q * radius * size;
-			const p = weight * sphereP(x);
-			alone += p;
-			together += p * hardSphereS(2 * x, phi);
-		}
-		return { alone, together };
-	};
-
-	// neighbors of a cylinder of a bundle: one in the middle of six others
-	const bundleS = (q, distance) => {
-		const x = q * distance;
-		return (
-			1 +
-			(2 / NEIGHBORS) *
-				Math.exp(-((x * DISORDER) ** 2)) *
-				(12 * j0(x) + 6 * j0(Math.sqrt(3) * x) + 3 * j0(2 * x))
+	const sphere = (q, { radius }) =>
+		SPHERES.reduce(
+			(sum, { size, weight }) => sum + weight * sphereP(q * radius * size),
+			0,
 		);
-	};
-
-	// disks piled up, where the disorder adds up along the pile
-	const stackS = (q, distance) => {
-		const x = q * distance;
-		let sum = 1;
-		for (let m = 1; m < NEIGHBORS; m++) {
-			sum +=
-				2 *
-				(1 - m / NEIGHBORS) *
-				Math.cos(m * x) *
-				Math.exp((-m * (x * DISORDER) ** 2) / 2);
-		}
-		return sum;
-	};
 
 	// Averaged over every direction of the axis; u is the cosine of its angle
 	// with q. A disk is a cylinder which is shorter than it is wide.
-	const cylinder = (q, { radius, length, gap = null, stacked = false }) => {
-		let alone = 0;
-		let together = 0;
-		for (const { at: u, weight } of DIRECTIONS) {
+	const cylinder = (q, { radius, length }) =>
+		DIRECTIONS.reduce((sum, { at: u, weight }) => {
 			const across = q * Math.sqrt(1 - u * u);
 			let p = 0;
 			for (const s of CYLINDERS) {
 				const x = across * radius * s.size;
 				p += s.weight * (x < 1e-4 ? 1 : (2 * j1(x)) / x) ** 2;
 			}
-			p *= weight * sinc((q * u * length) / 2) ** 2;
-			alone += p;
-			if (gap !== null) {
-				together +=
-					p *
-					(stacked
-						? stackS(q * u, length + gap)
-						: bundleS(across, 2 * radius + gap));
-			}
-		}
-		return { alone, together: gap === null ? alone : together };
-	};
+			return sum + weight * p * sinc((q * u * length) / 2) ** 2;
+		}, 0);
 
 	// ---------------------------------------------------- wide angles: crystal
 
@@ -358,13 +280,10 @@ globalThis.Scattering = (() => {
 	};
 
 	return {
-		NEIGHBORS,
-		j0,
 		j1,
 		i0e,
 		gauss,
 		sphereP,
-		hardSphereS,
 		sphere,
 		cylinder,
 		cellVectors,
