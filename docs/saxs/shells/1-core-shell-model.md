@@ -37,7 +37,7 @@ amplitude is:
 
 $$F_{\text{cs}}(q) = (\rho_c - \rho_s)\,V_c\,F(q, R_c) + (\rho_s - \rho_m)\,V_s\,F(q, R_s)$$
 
-where $V = \frac{4}{3}\pi R^3$ and $F(q, R)$ is the unnormalized sphere amplitude.
+where $V = \frac{4}{3}\pi R^3$ and $F(q, R)$ is the normalized sphere amplitude from the Sphere Model section.
 
 The structure of this expression has a clear physical reading: each term is the
 contribution of a uniform sphere at that radius, weighted by the **contrast step** at
@@ -175,8 +175,8 @@ into the problem — features from both $R_c$ and $R_s$ are present in the curve
        make physical sense?
     2. Set `rho_shell = rho_matrix`. What does the form factor look like now? Which
        part of the particle is effectively invisible?
-    3. Set `rho_shell` to a value between `rho_core` and `rho_matrix`. How does the
-       depth of the oscillations change compared to the extremes above?
+    3. Set `rho_shell` to a value between `rho_core` and `rho_matrix`. How do the
+       first minimum and the height of the peaks after it compare to the extremes above?
 
 ??? success "Solution"
     **Part 1:** When `rho_shell = rho_core`, the contrast step at the core-shell
@@ -191,9 +191,10 @@ into the problem — features from both $R_c$ and $R_s$ are present in the curve
     $\Delta\rho = \rho_c - \rho_m$. The shell is invisible because it matches the
     surrounding medium.
 
-    **Part 3:** Intermediate SLD values produce intermediate oscillation depths.
-    The destructive interference between the two amplitude terms is partial rather
-    than complete.
+    **Part 3:** The first minimum falls between the two extremes: near $q = 0.09$ Å$^{-1}$
+    for `rho_shell = 9.75e-6`, compared to 0.082 in Part 1 and 0.112 in Part 2. The peaks
+    after it are lower than in either extreme, because the core and shell terms partly cancel
+    there.
 
 !!! tip "Git checkpoint"
     ```bash

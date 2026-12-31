@@ -67,11 +67,13 @@ Look carefully at the three curves. Then read on.
 The hollow sphere curve has a distinctly different character from a solid sphere of the
 same outer radius:
 
-- The **first peak** shifts to lower $q$ compared to the solid sphere. The dominant
-  length scale is now the vesicle radius $R$, not the core radius.
-- The **oscillation spacing** at high $q$ is controlled by the shell thickness $t$,
-  not the overall radius. Thinner shells push these features to larger $q$.
-- The curve **falls more steeply** at intermediate $q$ than a solid sphere.
+- The **first minimum** shifts to lower $q$ compared to the solid sphere. For a thin shell
+  it falls at $q \approx \pi / R_{\text{mid}}$, where $R_{\text{mid}}$ is the radius at the
+  middle of the shell, instead of $4.49 / R$.
+- The oscillations rise and fall in a slower, **broad pattern** set by the shell thickness
+  $t$, not the overall radius. Thinner shells push this pattern to larger $q$.
+- The curve **falls less steeply** after the first minimum than a solid sphere, so its
+  oscillations are higher.
 
 ## Exploring shell thickness
 
@@ -103,7 +105,7 @@ plt.show()
 
 ![Hollow sphere form factors for four shell thicknesses](../../images/output/saxs-shells-3-hollow-sphere-2.png)
 
-As the shell becomes thinner, the high-$q$ oscillations shift outward. As it approaches
+As the shell becomes thinner, the broad dips in the pattern move to larger $q$. As it approaches
 the full radius (a solid sphere), the curve converges toward the solid sphere limit.
 
 !!! example "Try It Yourself"

@@ -148,7 +148,8 @@ plt.show()
 
     ![The form factor with a dashed line falling as q to the power -4](../../images/output/saxs-sphere-5-plotting-loglog-5.png)
 
-    The dashed line should follow the envelope of the oscillations at large $q$. The
+    The dashed line should run through the oscillations, falling at the same rate as their
+    peaks. The
     $q^{-4}$ behavior (known as **Porod's law**) is a universal signature of sharp
     interfaces and does not depend on particle shape.
 

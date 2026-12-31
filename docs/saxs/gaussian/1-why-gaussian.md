@@ -71,8 +71,8 @@ it assumes perfectly sharp transitions that do not exist in a real membrane.
    results.
 
 3. **Modeling asymmetric bilayers** — the inner and outer headgroup layers can have
-   different widths. The shell model has no way to represent this; the Gaussian model
-   handles it naturally by using independent parameters for each leaflet.
+   different widths. The shell model has no parameter for how smooth an edge is; the Gaussian
+   model handles this naturally by using independent widths for each leaflet.
 
 ## What this model cannot do
 

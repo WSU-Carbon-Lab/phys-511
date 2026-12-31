@@ -75,14 +75,14 @@ plt.show()
 
 ![Correlation matrix of the line fit, with -0.86 between slope and intercept](../../images/output/saxs-fitting-2-interpreting-results-1.png)
 
-1. `cmap="RdBu_r"` uses a red-white-blue colormap: blue for strong positive
-   correlation, red for strong negative, white for zero. Centering at 0 with
+1. `cmap="RdBu_r"` uses a red-white-blue colormap: red for strong positive
+   correlation, blue for strong negative, white for zero. Centering at 0 with
    `vmin=-1, vmax=1` makes the scale interpretable.
 
 The diagonal should be exactly 1.0 (every parameter is perfectly correlated with
 itself). For a line fit on data spanning $x = 0$–$10$, the off-diagonal entry
-will be small but nonzero. The further the data is from $x = 0$, the larger this
-correlation becomes.
+is $-0.86$: a steeper line needs a lower intercept to pass through the same points. The
+further the center of the data is from $x = 0$, the stronger this correlation becomes.
 
 ## Confidence bands
 
@@ -143,8 +143,8 @@ line fit to 30 data points — and should enclose the true line most of the time
 !!! example "Try It Yourself"
     1. Shift all x-values so the data spans $x = 100$–$110$ instead of $0$–$10$
        (add 100 to every x value). Re-run the fit. How does the correlation between
-       $m$ and $b$ change in the correlation matrix? Does the confidence band become
-       wider?
+       $m$ and $b$ change in the correlation matrix? Does the confidence band over the
+       data become wider? (Add 100 to `x_fine` too.)
     2. Reduce `n_samples` from 2000 to 10. What happens to the smoothness of the
        confidence band? How many samples are needed for a visually clean result?
     3. Change the confidence band from 68% (1σ) to 95% (2σ) by changing the
@@ -153,8 +153,9 @@ line fit to 30 data points — and should enclose the true line most of the time
 ??? success "Solution"
     **Part 1:** Shifting to $x = 100$–$110$ places the intercept far from the data
     range, making $b$ largely determined by extrapolation. The off-diagonal correlation
-    increases dramatically (often above 0.99). The confidence band becomes visibly
-    wider because the two parameters cannot be independently determined.
+    gets very close to $-1$ (about $-0.9996$), and the uncertainty in $b$ becomes much larger.
+    The confidence band over the data does **not** change. The data still pins down the line
+    where you measured it. It just cannot pin down $m$ and $b$ separately.
 
     **Part 2:** With only 10 samples the band is jagged and unreliable — individual
     extreme parameter draws create visible spikes. Around 500–1000 samples produces a

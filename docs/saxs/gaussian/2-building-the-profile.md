@@ -11,7 +11,7 @@ $$\rho(r) = \rho_w
 + A_H \exp\!\left(-\frac{(r - r_H^{\text{in}})^2}{2\sigma_H^2}\right)
 - A_C \exp\!\left(-\frac{(r - r_C)^2}{2\sigma_C^2}\right)$$
 
-The five structural parameters and their physical meaning:
+The six structural parameters and their physical meaning:
 
 | Parameter | Symbol | Meaning |
 |---|---|---|
@@ -179,9 +179,10 @@ plt.show()
     edge of the inner peak.
 
     **Part 2:** Broadening `sigma_C` spreads the chain trough over a wider radial
-    range, eventually swallowing the headgroup peaks into a single broad depression.
-    Beyond `sigma_C` $\approx 20$ Å the profile loses its characteristic two-peak
-    shape entirely.
+    range, until it reaches under the headgroups and out into the water. The two peaks stay
+    visible, because the headgroups are narrower and `A_H` is larger than `A_C`, but they
+    get shorter: at `sigma_C` = 20 Å they rise about 2.2 instead of 3.0 above water (in
+    units of $10^{-6}$ Å$^{-2}$).
 
     **Part 3:** With `A_C = 0` the chain trough disappears and the profile shows
     only the two headgroup peaks above a flat water baseline. This would represent a

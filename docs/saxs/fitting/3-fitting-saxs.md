@@ -212,10 +212,10 @@ plt.show()
 ![Correlation matrix of the SAXS fit for mean radius, width and scale](../../images/output/saxs-fitting-3-fitting-saxs-3.png)
 
 Examine the correlation between `R_mean` and `sigma_R`. For a polydisperse sphere
-model these two parameters are partially correlated — a larger mean radius can be
-partially offset by broader polydispersity to produce similar oscillation washing.
-This is reflected in the off-diagonal entry. It will be non-negligible but should be
-well below 0.9 for clean data with visible oscillations.
+model these two parameters are partially correlated. Large spheres dominate the signal
+($R^6$), so a larger mean radius can be partially offset by a *narrower* distribution,
+which has fewer very large spheres. This is why the off-diagonal entry is negative, about
+$-0.74$. That is a clear correlation, but the data can still separate the two.
 
 !!! example "Try It Yourself"
     1. Change the initial guess `p0 = [60.0, 5.0, 1.0]` to a value far from the
@@ -225,9 +225,9 @@ well below 0.9 for clean data with visible oscillations.
        noise). How do the parameter uncertainties change? Does the reduced chi-squared
        remain close to 1.0?
     3. Set `sigma_true = 1.0` Å (nearly monodisperse). What happens to the
-       oscillations in the fake data? Is `curve_fit` able to reliably recover
-       `sigma_R`? Look at the parameter correlation matrix — what does it tell you
-       about fitting polydispersity from data without visible oscillations?
+       oscillations in the fake data? Does the fit still work from
+       `p0 = [60.0, 5.0, 1.0]`? Check the reduced chi-squared, then try
+       `p0 = [48.0, 2.0, 1.0]`.
     4. Replace `sigma_I = I_data * epsilon` with `sigma_I = np.full_like(I_data,
        epsilon)` (constant, unweighted errors). Re-run the fit. How do the recovered
        parameters change? Does the fit still describe the oscillations at large $q$?
@@ -239,21 +239,22 @@ well below 0.9 for clean data with visible oscillations.
     completely different from the true curve. This illustrates why reasonable initial
     guesses are critical for nonlinear models.
 
-    **Part 2:** At 30% noise the parameter uncertainties roughly triple relative to
-    5% noise. The reduced chi-squared stays near 1.0 as long as the sigma values are
+    **Part 2:** The noise is 6 times larger, and the parameter uncertainties grow by about as
+    much (5 to 9 times here). The reduced chi-squared stays near 1.0 as long as the sigma values are
     correctly specified as `I_data * epsilon`.
 
     **Part 3:** With nearly monodisperse data the oscillations are sharp and
-    prominent. However, `sigma_R` is poorly constrained because very small
-    polydispersity values produce nearly identical scattering curves — the data is
-    insensitive to the exact value of `sigma_R` once it is small. The correlation
-    between `R_mean` and `sigma_R` may increase significantly.
+    prominent. Starting from 60 Å, the fit gets stuck near $R = 81$ Å, where the model's
+    oscillations line up with the wrong ones in the data. The reduced chi-squared gives it
+    away: it is over 100. Starting from 48 Å, the fit finds both parameters very precisely,
+    with almost no correlation between them. Sharp oscillations hold a lot of information,
+    but the starting guess has to be close.
 
     **Part 4:** With constant (unweighted) errors the optimizer ignores the large-$q$
-    oscillations entirely. The fit matches the low-$q$ plateau well but fails at high
-    $q$. The recovered `R_mean` may be systematically off because the oscillation
-    positions — which carry the radius information — were effectively not used in the
-    fit.
+    oscillations entirely. Only the plateau and the first drop are used, and those
+    depend on `R_mean` and `sigma_R` in nearly the same way. Their correlation goes to
+    about $-0.99$, and the uncertainty in `R_mean` grows from about 0.1 Å to 4 Å. The
+    best-fit values can still land close to the truth, but you could not rely on them.
 
 !!! tip "Git checkpoint"
     ```bash

@@ -17,7 +17,7 @@ By the end of this section you will have:
 - Physical intuition for how each shell changes the scattering curve
 - An understanding of why the hollow sphere model is a good first description of a
   vesicle
-- A complete, reusable scattering toolkit built across Sections 2 and 4
+- A complete, reusable scattering toolkit built across the Sphere Model and Shell Models sections
 
 All code belongs in a new notebook: `notebooks/saxs_shells.ipynb`. Copy your
 `sphere_amplitude`, `sphere_form_factor`, and `plot_form_factor` functions from

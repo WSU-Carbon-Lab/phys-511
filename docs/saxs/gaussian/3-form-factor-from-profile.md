@@ -91,7 +91,7 @@ def vesicle_form_factor_gaussian(q, R, d_HH, sigma_H, A_H, sigma_C, A_C,
 !!! info "Grid resolution"
     The radial grid must be fine enough to resolve the narrowest Gaussian in the
     profile. For POPC with $\sigma_H = 3$ Å, a spacing of $\Delta r \lesssim 1$ Å is
-    needed. With `n_points=2000` and `R=300` Å the spacing is
+    a safe choice. With `n_points=2000` and `R=300` Å the spacing is
     $(300 + 5 \times 3)/2000 \approx 0.16$ Å — well resolved. For much larger
     vesicles or narrower Gaussians, increase `n_points` accordingly.
 
@@ -142,15 +142,17 @@ at high $q$ compared to a sharp-interface model.
     print(f"Elapsed: {time.time() - t0:.2f} s")
     ```
 
-    On a typical laptop this takes 0.5–2 seconds. Vectorizing the loop would reduce
-    this to milliseconds, but the readable loop is sufficient for exploration.
+    On a recent laptop this takes well under a second, so the readable loop is fast enough
+    here. Speed starts to matter when a fit calls the function hundreds of times.
 
     **Part 2:** At `n_points=1000` (spacing ~0.32 Å) the curves are nearly identical
-    for POPC parameters. Noticeable differences appear below `n_points=200` where the
-    headgroup Gaussians begin to be under-sampled. The default of 2000 provides a
-    comfortable safety margin.
+    for POPC parameters. The result only goes wrong near `n_points=100` and below, where the spacing
+    is as wide as the headgroup Gaussians themselves. The errors start at the largest $q$.
+    The default of 2000 provides a comfortable safety margin.
 
-    **Part 3:** Doubling the radius shifts all features to half the $q$ value,
+    **Part 3:** Going from 300 to 500 Å shifts the closely spaced minima to about
+    $300/500 = 0.6$ times their old $q$ values. The broad pattern on top of them stays in
+    place, because it comes from the bilayer thickness, which did not change. This is
     consistent with the $q \propto 1/R$ scaling established in the Sphere Model section.
 
 !!! tip "Git checkpoint"

@@ -124,7 +124,7 @@ large $q$ is many orders of magnitude smaller. If so, the function is working co
 
     The two values should agree closely. (`np.argmin(P)` would not work here. It finds the
     lowest point of the whole curve, which is a later minimum.) The rule $q_{\min} \approx 4.49 / R$ comes
-    from the first zero of the derivative of the amplitude $F(q, R)$, which occurs
+    from the first zero of the amplitude $F(q, R)$, which occurs
     exactly at $qR = 4.493$.
 
     Repeating with $R = 100$ Å shifts the minimum to half the $q$ value, confirming

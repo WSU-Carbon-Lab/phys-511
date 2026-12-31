@@ -57,7 +57,7 @@ After this section your notebook contains:
 |---|---|
 | `sphere_form_factor(q, R)` | Computes $P(q, R)$ for a solid sphere |
 | `plot_form_factor(q, P, ...)` | Plots a form factor on log-log axes with standard formatting |
-| `polydisperse_sphere(q, R_mean, sigma_R)` | Averages $P(q, R)$ over a Gaussian size distribution |
+| `polydisperse_sphere(q, R_mean, sigma_R)` | Averages $P(q, R)$ over a Schulz-Zimm size distribution |
 
 These functions will be reused and extended throughout the Shell Models section.
 

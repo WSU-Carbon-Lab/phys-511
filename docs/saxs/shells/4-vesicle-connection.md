@@ -73,14 +73,16 @@ The scattering curve from a vesicle encodes two geometric parameters: the outer 
 $R$ and the shell thickness $t$.
 
 **Outer radius:** The first prominent minimum in the hollow sphere form factor falls at
-approximately $q_{\min} \approx 4.5/R$, the same as for a solid sphere of the same
-outer radius. Features at small $q$ are governed by the large-scale size of the object.
+approximately $q_{\min} \approx \pi/R_{\text{mid}}$, where $R_{\text{mid}} = R - t/2$ is the
+radius at the middle of the bilayer. This is lower than the $4.49/R$ of a solid sphere. For
+the vesicle above it gives $\pi/282.5 \approx 0.011$ Å$^{-1}$. Features at small $q$ are
+governed by the large-scale size of the object.
 
-**Shell thickness:** At larger $q$, the oscillation period is related to the shell
-thickness. For a thin shell, minima are spaced by approximately $\Delta q \approx
-\pi / t$. For shells that are not thin compared to $R$, both length scales contribute
-and the pattern is more complex — but the general trend holds: thicker shells produce
-more closely spaced high-$q$ features.
+**Shell thickness:** At larger $q$, the fast oscillations rise and fall in a broad pattern
+set by the shell thickness. For a thin shell, the broad dips are spaced by approximately
+$\Delta q \approx 2\pi / t$, or $0.18$ Å$^{-1}$ for $t = 35$ Å. For shells that are not thin
+compared to $R$ the pattern is more complex — but the general trend holds: thicker shells
+produce more closely spaced dips.
 
 Compare vesicles of different sizes and thicknesses to build intuition:
 
@@ -111,7 +113,7 @@ plt.show()
 ![Vesicle form factors for different radii and bilayer thicknesses](../../images/output/saxs-shells-4-vesicle-connection-2.png)
 
 Observe that increasing $R$ shifts the main peak to smaller $q$, while increasing $t$
-(with $R$ fixed) shifts the finer high-$q$ oscillations to smaller $q$.
+(with $R$ fixed) shifts the broad dips at high $q$ to smaller $q$.
 
 ## The limits of this model
 
@@ -123,7 +125,7 @@ lipid bilayer is not uniform — it has a layered structure with distinct region
 3. **Inner headgroup layer** — mirror of the outer layer
 
 Each of these regions has a different SLD, and together they produce a characteristic
-electron density profile that is asymmetric across the bilayer. The multi-shell model
+electron density profile: high at the two surfaces and low in the middle. The multi-shell model
 you have already built can represent this — the bilayer becomes three shells (outer
 headgroup, chain region, inner headgroup) instead of one.
 

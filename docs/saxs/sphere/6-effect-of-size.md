@@ -121,6 +121,9 @@ I_noisy = np.clip(I_noisy, 1e-10, None)  # keep values positive for log scale
 
     ![The noisy mystery curve with a dashed line at its first minimum](../../images/output/saxs-sphere-6-effect-of-size-3.png)
 
+    `np.argmin` works here because the noise pushes many points down to the floor of
+    `1e-10`, and it returns the first of them, which is close to the first minimum.
+
     With a clean minimum the estimate should be within a few angstroms of 75 Å. In
     real data, noise and polydispersity (addressed on the next page) can broaden or
     wash out the minimum, making the estimate less precise.

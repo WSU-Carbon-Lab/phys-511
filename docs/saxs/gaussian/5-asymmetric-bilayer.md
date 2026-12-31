@@ -13,8 +13,8 @@ Two sources of asymmetry are relevant for vesicle scattering:
 occupies more surface area than the inner leaflet. For a vesicle of radius $R$ with
 bilayer thickness $d_{HH}$, the ratio of outer to inner leaflet area is
 $(R / (R - d_{HH}))^2$. For a 300 Å radius POPC vesicle this is approximately
-$1.28$ — the outer leaflet has 28% more area per lipid than the inner leaflet.
-This difference in packing density leads to different chain order, slightly different
+$1.30$ — the outer leaflet covers 30% more area than the inner leaflet.
+The lipids on the two sides therefore pack differently, which leads to different chain order, slightly different
 headgroup exposure, and a measurably different electron density profile on each side.
 
 **Structural disorder asymmetry.** Brzustowicz & Brunger (2005) analyzed SAXS data
@@ -130,7 +130,9 @@ def asymmetric_vesicle_form_factor(q, R, d_HH,
 
 ## Visualizing the asymmetric profile
 
-Compare the symmetric and asymmetric profiles side by side:
+Compare the symmetric and asymmetric profiles. The inner headgroup is wider but holds the
+same number of electrons, so its amplitude goes down by the same factor that its width
+goes up:
 
 ```python
 r_plot = np.linspace(R - d_HH - 4*max(sigma_H, 4.5), R + 4*max(sigma_H, 4.5), 1000)
@@ -139,7 +141,7 @@ rho_sym = bilayer_electron_density(r_plot, R, d_HH, sigma_H, A_H, sigma_C, A_C,
                                     rho_water)
 rho_asym = asymmetric_bilayer_electron_density(r_plot, R, d_HH,
                                                 sigma_H_out=3.0, A_H_out=A_H,
-                                                sigma_H_in=4.5,  A_H_in=A_H,
+                                                sigma_H_in=4.5,  A_H_in=A_H * 3.0/4.5,
                                                 sigma_C=sigma_C, A_C=A_C,
                                                 rho_water=rho_water)
 
@@ -156,7 +158,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-![Symmetric and asymmetric bilayer profiles, where the asymmetric inner peak is broader](../../images/output/saxs-gaussian-5-asymmetric-bilayer-1.png)
+![Symmetric and asymmetric bilayer profiles, where the asymmetric inner peak is broader and shorter](../../images/output/saxs-gaussian-5-asymmetric-bilayer-1.png)
 
 The outer headgroup peak is unchanged. The inner headgroup peak is broader and
 shorter — the same area under the curve (same total electron count) but spread over a
@@ -169,7 +171,7 @@ P_sym  = vesicle_form_factor_gaussian(q, R, d_HH, sigma_H, A_H, sigma_C, A_C,
                                        rho_water)
 P_asym = asymmetric_vesicle_form_factor(q, R, d_HH,
                                          sigma_H_out=3.0, A_H_out=A_H,
-                                         sigma_H_in=4.5,  A_H_in=A_H,
+                                         sigma_H_in=4.5,  A_H_in=A_H * 3.0/4.5,
                                          sigma_C=sigma_C, A_C=A_C,
                                          rho_water=rho_water)
 
@@ -184,46 +186,45 @@ plt.show()
 ![Form factors of the symmetric and asymmetric bilayers](../../images/output/saxs-gaussian-5-asymmetric-bilayer-2.png)
 
 The asymmetric curve is nearly identical to the symmetric one at small $q$ and
-diverges only at large $q$ — reflecting the fact that the asymmetry is encoded in
+separates clearly only above $q \approx 0.3$ Å$^{-1}$ — reflecting the fact that the asymmetry is encoded in
 the fine structure of the bilayer profile, which requires high spatial-frequency
 information to resolve.
 
 !!! example "Try It Yourself"
     1. Increase `sigma_H_in` progressively from 3.0 to 8.0 Å in steps of 1 Å, keeping
-       `sigma_H_out = 3.0` Å fixed. At what `sigma_H_in` does a difference between the
+       `sigma_H_out = 3.0` Å fixed and `A_H_in = A_H * 3.0/sigma_H_in`. At what `sigma_H_in` does a difference between the
        symmetric and asymmetric scattering curves become visible on your log-log plot?
-    2. Now also reduce `A_H_in` to 80% of `A_H_out` while keeping `sigma_H_in = 4.5`
-       Å. How does the combination of broader and lower-amplitude inner headgroup
-       change the profile? Does this make the scattering difference larger or smaller?
+    2. Now set both widths back to 3.0 Å and reduce `A_H_in` to 80% of `A_H_out`, so
+       that the inner headgroup holds fewer electrons. How does the profile change? Does
+       the scattering change at the same $q$ values as before?
     3. **Conceptual:** Given the difference between the symmetric and asymmetric
        curves, what $q_{\max}$ would your experiment need to reach to distinguish the
        two models? What signal-to-noise ratio would you need at those $q$ values?
 
 ??? success "Solution"
     **Part 1:** A visible difference typically appears when `sigma_H_in` reaches
-    approximately 5–6 Å. Below that, the broadening of a single peak contributes
-    only a small perturbation to the total amplitude, and the difference is buried in
-    the log scale. At 7–8 Å the inner headgroup begins to approach the chain region
-    in width and the asymmetry becomes clearly visible above $q \approx 0.4$ Å$^{-1}$.
+    approximately 5 Å, where the curve drops to about half between $q = 0.3$ and
+    $0.4$ Å$^{-1}$. Below that, the difference is small on a log scale. By 8 Å it is
+    about a third there.
 
     **Part 2:**
     ```python
     rho_asym2 = asymmetric_bilayer_electron_density(r_plot, R, d_HH,
                                                      sigma_H_out=3.0,
                                                      A_H_out=A_H,
-                                                     sigma_H_in=4.5,
+                                                     sigma_H_in=3.0,
                                                      A_H_in=0.8*A_H,
                                                      sigma_C=sigma_C,
                                                      A_C=A_C,
                                                      rho_water=rho_water)
     ```
-    Reducing $A_H^{\text{in}}$ lowers the inner headgroup peak further below the outer
-    one, making the profile visibly asymmetric even by eye. However, the effect on the
-    scattering curve is still small at accessible $q$ values — SAXS is relatively
-    insensitive to single-leaflet amplitude differences compared to width differences.
+    Reducing $A_H^{\text{in}}$ lowers the inner headgroup peak below the outer one without
+    making it broader. The scattering now changes at smaller $q$: it is about 50% higher
+    between $q = 0.05$ and $0.1$ Å$^{-1}$, and about 20% higher beyond that. Changing how
+    many electrons a layer holds shows up at smaller $q$ than changing how they are spread.
 
     **Part 3:** The asymmetric and symmetric curves diverge meaningfully above
-    $q \approx 0.4$–$0.5$ Å$^{-1}$. In practice, data to $q \approx 0.6$ Å$^{-1}$
+    $q \approx 0.3$ Å$^{-1}$. In practice, data to $q \approx 0.6$ Å$^{-1}$
     with good signal-to-noise ($I/\sigma > 5$ in the oscillations) would be needed to
     reliably fit leaflet asymmetry parameters. This is achievable at synchrotron SAXS
     beamlines but challenging with laboratory instruments.

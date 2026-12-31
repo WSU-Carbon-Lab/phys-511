@@ -4,7 +4,7 @@
 materials at length scales between roughly 1 and 100 nanometers — the scale of proteins,
 lipid vesicles, nanoparticles, and polymer chains. Rather than imaging a structure
 directly, SAXS measures how a beam of X-rays is scattered when it passes through a
-sample. The pattern of scattered photos carries a fingerprint of the underlying
+sample. The pattern of scattered photons carries a fingerprint of the underlying
 structure, and our job is to decode it.
 
 ## The experiment
@@ -18,7 +18,7 @@ flowchart LR
     B -.->|"transmitted\nbeam"| C
 ```
 
-X-rays from the source pass, at the Advanced Light Source this is the synchrotron, through the sample. Most of them continue in a straight
+X-rays from the source (at the Advanced Light Source, the synchrotron) pass through the sample. Most of them continue in a straight
 line (the transmitted beam, which is blocked by a beamstop). A small fraction are
 scattered and the scattering angle, with respect to the transmitted beam, depends on the size and arrangement of structures
 in the sample. The detector records the intensity of these scattered X-rays as a

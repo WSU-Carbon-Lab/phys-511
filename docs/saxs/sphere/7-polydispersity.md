@@ -117,8 +117,8 @@ def polydisperse_sphere(q, R_mean, sigma_R, n_points=300):
    $z = (1/0.1)^2 - 1 = 99$.
 2. `scipy.stats.gamma.pdf` evaluates the gamma distribution at each radius. The `a`
    parameter is the shape $k = z+1$ and `scale` is $\theta = \bar{R}/(z+1)$.
-3. The structure of the loop is identical to the Gaussian version — only the weights
-   `D` have changed.
+3. The loop adds up the scattering of every radius, weighted by how common that radius is
+   and by $R^6$.
 
 ## Comparing Schulz-Zimm to a Gaussian
 
@@ -156,8 +156,8 @@ plt.show()
 ![Schulz-Zimm and Gaussian size distributions centered near 50 angstroms](../../images/output/saxs-sphere-7-polydispersity-1.png)
 
 The Schulz-Zimm distribution peaks slightly below the mean and has a longer tail
-toward large radii. The Gaussian is symmetric but extends to negative radii (the dashed
-line below $R = 0$), which is unphysical.
+toward large radii. The Gaussian is symmetric. It also never quite reaches zero, so a wide
+one gives some probability to negative radii, which is unphysical.
 
 ## Observing the effect of polydispersity on scattering
 
@@ -224,10 +224,11 @@ Look at the oscillations as polydispersity increases. What happens?
     $\sigma_R / \bar{R} \approx 0.20$–$0.25$. The exact threshold depends on $q$
     range and noise level, but 20% is a reasonable rule of thumb.
 
-    **Part 2:** The first minimum shifts slightly toward smaller $q$ as polydispersity
-    increases. The $R^6$ weighting biases the effective average radius upward — larger
-    spheres contribute disproportionately to the signal, so the curve behaves as if the
-    mean radius is somewhat larger than $\bar{R}$. This bias is more pronounced with
+    **Part 2:** The minimum itself hardly moves. It gets shallower, drifts slightly toward
+    larger $q$, and is gone by about 20%. What does shift is the first drop of the curve,
+    which moves toward *smaller* $q$. The $R^6$ weighting biases the effective average
+    radius upward — larger spheres contribute disproportionately to the signal, so the
+    curve starts to fall as if the mean radius is somewhat larger than $\bar{R}$. This bias is more pronounced with
     the Schulz-Zimm distribution than with a Gaussian because its right-skewed tail
     contributes more large-$R$ weight.
 

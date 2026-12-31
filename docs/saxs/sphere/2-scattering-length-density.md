@@ -13,7 +13,7 @@ What matters for building models is understanding the role SLD plays.
 
 The simplest scattering model treats the sample as two regions with different SLDs: the
 **particle** (with SLD $\rho_1$) surrounded by a **matrix** or solvent (with SLD
-$\rho_2$). Examples would include a lipid nanoparticle in in water or proteins in a buffer solution.
+$\rho_2$). Examples would include a lipid nanoparticle in water or proteins in a buffer solution.
 
 !!! note "Key Concept: Scattering Contrast"
     What determines the scattering signal is not the absolute SLD of either phase, but
@@ -29,15 +29,16 @@ $\rho_2$). Examples would include a lipid nanoparticle in in water or proteins i
 | Material | SLD (Å$^{-2}$) |
 |---|---|
 | Water (H$_2$O) | $9.47 \times 10^{-6}$ |
-| Heavy water (D$_2$O) | $6.40 \times 10^{-6}$ |
+| Heavy water (D$_2$O) | $\approx 9.4 \times 10^{-6}$ |
 | Silica (SiO$_2$) | $18.8 \times 10^{-6}$ |
 | Lipid hydrocarbon chain | $\approx 7.0 \times 10^{-6}$ |
 | Lipid headgroup | $\approx 12.0 \times 10^{-6}$ |
 
-These values give a sense of the typical magnitudes. The contrast between lipid chains
+These values are for X-rays and give a sense of the typical magnitudes. The contrast between lipid chains
 and water is relatively small — this is why lipid scattering experiments require
 careful experimental design to maximize signal. Certain experiments are designed to maximize and manipulate scattering contrast.
-The most common example is the use of a neutron scattering facility, where water can be easily replaced with deuterium (heavy water) to increase contrast. 
+The most common example is the use of a neutron scattering facility, where water can be easily replaced with heavy water to change the contrast. This works because neutrons scatter very differently from hydrogen and deuterium. To X-rays the two look almost the same, because they have the same number of electrons.
+
 An alternative solution is to use resonant X-rays which can generate scattering contrast through the use of a rapidly changing complex index of refraction, more on this later.
 
 ## Representing SLD in code
@@ -65,12 +66,12 @@ produces no scattering signal at all.
 
 !!! example "Try It Yourself"
     You are designing a scattering experiment with silica spheres ($\rho = 18.8 \times
-    10^{-6}$ Å$^{-2}$) suspended in a solvent mixture. You can tune the solvent SLD
-    by mixing water ($\rho = 9.47 \times 10^{-6}$ Å$^{-2}$) and heavy water
-    ($\rho = 6.40 \times 10^{-6}$ Å$^{-2}$).
+    10^{-6}$ Å$^{-2}$) suspended in a solvent mixture. You can mix
+    water ($\rho = 9.47 \times 10^{-6}$ Å$^{-2}$) and heavy water
+    ($\rho \approx 9.4 \times 10^{-6}$ Å$^{-2}$ for X-rays).
 
     1. Calculate $\Delta\rho$ for the silica spheres in pure water.
-    2. Does the contrast increase or decrease if you switch to heavy water?
+    2. How much does the contrast change if you switch to heavy water?
     3. Could you ever reach $\Delta\rho = 0$ for silica using this solvent mixture?
        Why or why not?
 
@@ -78,16 +79,17 @@ produces no scattering signal at all.
     ```python
     rho_silica     = 18.8e-6
     rho_water      =  9.47e-6
-    rho_heavy_water = 6.40e-6
+    rho_heavy_water = 9.4e-6
 
     delta_rho_water       = rho_silica - rho_water        # 9.33e-6 Å^-2
-    delta_rho_heavy_water = rho_silica - rho_heavy_water  # 12.4e-6 Å^-2
+    delta_rho_heavy_water = rho_silica - rho_heavy_water  # 9.4e-6 Å^-2
     ```
 
     1. $\Delta\rho = 18.8 \times 10^{-6} - 9.47 \times 10^{-6} = 9.33 \times 10^{-6}$ Å$^{-2}$
-    2. The contrast **increases** in heavy water (12.4 × 10$^{-6}$ vs 9.33 × 10$^{-6}$).
+    2. It **hardly changes** (9.4 × 10$^{-6}$ vs 9.33 × 10$^{-6}$). Heavy water has the same
+       number of electrons per molecule as water, so X-rays barely see a difference.
     3. No — the SLD of silica (18.8 × 10$^{-6}$) is higher than either pure solvent.
-       Any mixture of water and heavy water has SLD between 6.40 × 10$^{-6}$ and
+       Any mixture of water and heavy water has SLD between 9.4 × 10$^{-6}$ and
        9.47 × 10$^{-6}$, which never reaches 18.8 × 10$^{-6}$. Contrast matching to
        zero is only possible for materials whose SLD falls within the accessible range
        of the solvent mixture.
