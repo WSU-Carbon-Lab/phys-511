@@ -19,7 +19,9 @@ your home folder:
 cd ~
 ```
 
-To see which folder you are in at any time, run `pwd` (*print working directory*).
+To see which folder you are in at any time, run `pwd` (*print working directory*). Note if you search terminal navigation commands (in Windows add 'powershell'), you can learn about many useful terminal commands.
+
+If you're on Windows, your home folder path should look something like this: `C:\Users\YourUserName`
 
 !!! warning "Avoid folders that sync to the cloud"
     Do not put the project inside OneDrive, iCloud Drive, Dropbox or Google Drive. They try
