@@ -5,6 +5,37 @@ ideas, and each idea is something you need for the next step.
 
 These pages teach the tools. How you put them together to solve a problem is up to you.
 
+## Quick check: is your setup ready?
+
+Try these two tasks before the first lesson. Do as much as you can from memory. Nobody grades
+this.
+
+1. **Find your work on GitHub.** Open the `phys-511` repository that you made for this course,
+   and find `hello.ipynb` in it.
+2. **Make your second notebook.** Open your `phys-511` project in VS Code. In the `notebooks`
+   folder, create `python-basics.ipynb`, and run a cell that prints your name.
+
+You are ready when you can see `hello.ipynb` on GitHub, and your name below the cell in VS Code.
+Keep the new notebook. You will use it in the first lesson.
+
+??? tip "I am stuck on the first task"
+    Go to [github.com](https://github.com) and sign in. Click your picture at the top right, then
+    **Repositories**, then `phys-511`. Your notebook is inside the `notebooks` folder.
+
+    - **If the repository is not there,** go back to
+      [Create an empty repository on GitHub](../onboarding/6-first-commit.md#5-create-an-empty-repository-on-github).
+    - **If it is there but empty,** go back to
+      [Connect and push](../onboarding/6-first-commit.md#6-connect-and-push).
+
+??? tip "I am stuck on the second task"
+    Each step is on the [VS Code and Notebooks](../onboarding/3-vscode-notebooks.md) page:
+
+    1. [Open your project folder](../onboarding/3-vscode-notebooks.md#1-open-your-project-folder)
+    2. [Create a notebook](../onboarding/3-vscode-notebooks.md#4-create-a-notebook)
+    3. [Choose the kernel](../onboarding/3-vscode-notebooks.md#5-choose-the-kernel), the one with
+       `.venv` in its name
+    4. [Run a cell](../onboarding/3-vscode-notebooks.md#6-run-your-first-cell)
+
 ## Start here
 
 | Page | You will be able to |

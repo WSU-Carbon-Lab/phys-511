@@ -4,12 +4,12 @@ Before you can calculate anything, Python needs somewhere to keep your numbers. 
 you will see the kinds of data Python can store, and why scientists use NumPy to store
 measurements.
 
-Open `phys-511` in VS Code. In the `notebooks` folder, create `python-basics.ipynb` and
-choose the `.venv` kernel. ([Need a reminder?](../onboarding/3-vscode-notebooks.md#4-create-a-notebook))
+Open `phys-511` in VS Code, and open `python-basics.ipynb`, the notebook you made in the
+[quick check](index.md#quick-check-is-your-setup-ready). Check that its kernel is `.venv`.
 
 ## Python as a calculator
 
-Type this in the first cell and press `Shift+Enter`:
+Type this in a new cell and press `Shift+Enter`:
 
 ```python
 2 * 3 + 1
