@@ -168,5 +168,5 @@ fixes are the same, however you made the commit.
 
 ---
 
-**What's next:** [Notebook to PDF](5-notebook-to-pdf.md), or go straight to
+**What's next:** [Reverting a Change](5-reverting-change.md), or go straight to
 [Python Basics](../python/index.md) and come back when you have homework to hand in.

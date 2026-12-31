@@ -12,7 +12,8 @@
 | [Organizing Your Notebooks](2-notebooks.md) | Decide when to start a new notebook, and what to call it |
 | [Writing Commit Messages](3-commit-messages.md) | Write messages that help you find your work later |
 | [Committing with Buttons](4-source-control.md) | Save your work to GitHub without the terminal |
-| [Notebook to PDF](5-notebook-to-pdf.md) | Turn a notebook into a PDF for homework (**recommended**) |
+| [Notebook to PDF](5-reverting-change.md) | Revert to a previous version of your code via GitHub |
+| [Notebook to PDF](6-notebook-to-pdf.md) | Turn a notebook into a PDF for homework (**recommended**) |
 
 Start with the two recommended pages, then read what helps you, in any order. If you are short of
 time, go straight to [Python Basics](../python/index.md) and come back later.

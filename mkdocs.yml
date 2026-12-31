@@ -21,8 +21,9 @@ theme:
     chapters:  # what the cards say
       Onboarding: Installing tools and setting up your environment.
       Python Basics: Basic Python to make functions, load and analyze data, and plot results.
-      GIWAXS Analysis: Scattering from thin films. This chapter is being written.
       SAXS Analysis: Model the scattering of spheres, shells and lipid bilayers, and fit it to data.
+      GIWAXS Analysis: Scattering from thin films. This chapter is being written.
+      
   katex_options:
     throwOnError: false
   features:
@@ -84,7 +85,8 @@ nav:
       - Organizing Your Notebooks: overview/2-notebooks.md
       - Writing Commit Messages: overview/3-commit-messages.md
       - Committing with Buttons: overview/4-source-control.md
-      - Notebook to PDF: overview/5-notebook-to-pdf.md
+      - Reverting a Change with Git: overview/5-reverting-change.md
+      - Notebook to PDF: overview/6-notebook-to-pdf.md
   - Python Basics:
     - Overview: python/index.md
     - Storing Data: python/1-storing-data.md
@@ -99,8 +101,6 @@ nav:
       - Finding Peaks: python/9-finding-peaks.md
       - Fitting Data: python/10-fitting-data.md
       - Quick Reference: python/reference.md
-  - GIWAXS Analysis:
-    - Overview: giwaxs/index.md
   - SAXS Analysis:
     - Sphere Model:
       - Overview: saxs/sphere/index.md
@@ -133,3 +133,5 @@ nav:
     - Appendix (optional):
       - Remote Computing via SSH: saxs/appendix/remote-ssh.md
       - Exercise Solutions: saxs/appendix/exercise-solutions.md
+  - GIWAXS Analysis:
+    - Overview: giwaxs/index.md
