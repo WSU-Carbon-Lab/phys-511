@@ -1,4 +1,4 @@
-.PHONY: install docs docs-serve check outputs clean
+.PHONY: install docs docs-serve check check-figure outputs clean
 
 # Install all dependencies
 install:
@@ -15,6 +15,10 @@ docs-serve:
 # Run the Python lessons and compare the output with the pages
 check:
 	uv run scripts/check_code_blocks.py
+
+# Compare the scattering drawn on the home page with known results (needs Node)
+check-figure:
+	node scripts/check_scattering.mjs
 
 # Run the lessons and store their text, tables and figures on the pages
 outputs:
