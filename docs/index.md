@@ -6,9 +6,9 @@ Learn how to analyze data in Python, with a focus on X-ray scattering applicatio
 
 1. **Onboarding** Installing tools and setting up your environment.
 2. **Python Basics** covers the basics of Python, including data types, functions, and plotting.
-3. **GIWAXS Analysis** will cover scattering from thin films. It is still being written.
 3. **SAXS Analysis** builds models of spheres, shells and lipid bilayers, and fits them to
    data.
+4. **GIWAXS Analysis** will cover scattering from thin films. It is still being written.
 
 ## What is required
 
@@ -28,8 +28,8 @@ finish, and it is always in a box like this one:
 !!! goal "Learning goals for each chapter"
     - **Onboarding:** set up your computer, run a notebook, and save your work to GitHub.
     - **Python Basics:** load data, plot it, clean it, and fit it.
-    - **GIWAXS Analysis:** use the peaks in an image to say how the molecules in a film are packed.
     - **SAXS Analysis:** model the scattering of spheres, shells and lipid bilayers, and fit it to data.
+    - **GIWAXS Analysis:** use the peaks in an image to say how the molecules in a film are packed.
 
 Read the goal before you start. Then:
 
