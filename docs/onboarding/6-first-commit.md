@@ -20,7 +20,7 @@ in the right folder.
 
 ## 1. Tidy up
 
-**Write a README.** Open `README.md`, which is empty, and add a line or two:
+**Write a README.** Open `README.md` by clicking on the file in the **Explorer**. It is an empty file at first. Add a line or two with some explanatory text on what this project is about:
 
 ```markdown
 # Phys 511
@@ -107,7 +107,7 @@ and folders are listed file by file. They are in the box.
 git commit -m "Set up project and first notebook"
 ```
 
-The text after `-m` is the **message**. Say what you did, so that you can find it later.
+The text after `-m` is the **message**. Leave a brief message on what you did in this new version of your corde, so that you can find it later.
 `Add gold form factor plot` is useful. `stuff` is not.
 
 Git prints something like this, then a line for each of the other files:
@@ -208,7 +208,7 @@ GitHub now shows a page with your repository's address near the top:
 
 </div>
 
-The page also lists many commands. You need only these three. In the first one, replace
+The page also lists many commands. You need only to execute the three shown below in the vsCode terminal. In the first one, replace
 `your-username` with your GitHub username, so that it matches the address on your page:
 
 ```bash
