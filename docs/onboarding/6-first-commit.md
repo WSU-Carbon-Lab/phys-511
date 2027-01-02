@@ -308,8 +308,10 @@ If you got an error, open the note that matches it:
 ## 7. Do it again
 
 The second time is the routine you will use all semester. Close VS Code, open it again, and
-open `hello.ipynb`. Add a text cell that says one thing you want to learn in this course,
-and save the notebook. Then:
+open `hello.ipynb`. 
+
+Add a new text cell that says one thing you want to learn in this course,
+and save the notebook. Then in the terminal execute the following commands:
 
 ```bash
 git status
@@ -329,7 +331,7 @@ git push
 
 Refresh GitHub, click `notebooks`, then `hello.ipynb`. Your new cell is there.
 Now click **History**, at the top right, above the notebook. Both of your saves are listed,
-with their messages. Git has kept both versions.
+with their messages. Git has kept both versions with your message regarding the change that was made.
 
 ## When should I commit?
 
