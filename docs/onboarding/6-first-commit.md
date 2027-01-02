@@ -107,7 +107,7 @@ and folders are listed file by file. They are in the box.
 git commit -m "Set up project and first notebook"
 ```
 
-The text after `-m` is the **message**. Leave a brief message on what you did in this new version of your corde, so that you can find it later.
+The text after `-m` is the **message**. Leave a brief message on what you did in this new version of your code, so that you can find it later.
 `Add gold form factor plot` is useful. `stuff` is not.
 
 Git prints something like this, then a line for each of the other files:
