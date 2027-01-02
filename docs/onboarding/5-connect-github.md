@@ -20,7 +20,7 @@ the same email address you gave Git.
 An SSH key is a pair of files. The **private key** stays on your computer. The **public
 key**, whose name ends in `.pub`, is the one you give to GitHub.
 
-Open a terminal in VS Code with **Terminal → New Terminal**. It is the same kind of terminal
+Open a terminal in VS Code with the menue item **Terminal → New Terminal**. It is the same kind of terminal
 as before, and it starts in your project folder. The line where you type shows `phys-511`:
 
 ![The terminal at the bottom of VS Code, with phys-511 outlined in red](../images/onboarding/vscode-terminal-1-prompt.png)
